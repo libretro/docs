@@ -8,6 +8,7 @@
 | [Amiberry](../library/amiberry.md) | Commodore Amiga        | Amiberry is a lightweight, optimized Amiga emulator based on UAE |
 | [Anarch](../library/anarch.md) | Game                   | A port of Anarch, 90s-style Doom clone shooter game |
 | [AnyBOR](../library/anybor.md) | Game engine | An OpenBOR engine port with automatic version selection, combining builds 3400 through 8020 |
+| [AnyGM](../library/anygm.md) | Game engine | A portable GameMaker runtime for classic containers and Studio bytecode |
 | [AppleWin](../library/applewin.md) | Apple II               | Apple II - AppleWin emulator |
 | [Ardens](../library/ardens.md) | Arduboy                | A simulator for the Arduboy FX |
 | [Arduous](../library/arduous.md) | Arduboy                | A emulator for Arduboy, a handheld game console with open source software, based on the Arduino hardware platform |
