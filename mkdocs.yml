@@ -430,6 +430,7 @@ nav:
       - 'Minecraft (Craft)': 'library/craft.md'
       - 'Mr.Boom (Bomberman)': 'library/mr_boom.md'
       - 'Omicron': 'library/omicron.md'
+      - 'OpenBOR (AnyBOR)': 'library/anybor.md'
       - 'PICO-8 (Retro8)': 'library/retro8.md'
       - 'Quake 1 (TyrQuake)': 'library/tyrquake.md'
       - 'Quake 2 (vitaQuake 2)': 'library/vitaquake2.md'
