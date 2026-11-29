@@ -9,7 +9,7 @@ description: "RetroArch Geolith core (SNK Neo Geo AES / MVS / CD / CDZ): BIOS fi
 
 Geolith is a highly accurate Neo Geo AES/MVS/CD/CDZ emulator written in ISO C11. Geolith takes a different approach to Neo Geo emulation than most existing emulators, aiming for a home-console-first experience and using single file ROMs (which never need to be updated) similar to a typical home console emulator. Despite the focus on the home experience, Geolith also fully supports arcade mode.
 
-Cartridge systems support TerraOnion's .neo file format only. CD systems support .bin/.cue and .chd disc images.
+Cartridge systems support TerraOnion's .neo file format only. CD systems support .bin/.cue and .chd disc images. The most reliable way to convert a MAME set to .neo format is to use [lithogen](https://github.com/carmiker/lithogen).
 
 The Geolith core has been authored by
 
