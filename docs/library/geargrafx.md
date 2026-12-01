@@ -73,7 +73,7 @@ Content that can be loaded by the Geargrafx core have the following file extensi
 - .chd
 - .mmi
 
-Geargrafx supports `chd`, `cue/bin`, `cue/img`, and `cue/iso` CD-ROM images. CUE audio tracks can use raw BIN, WAV (44.1 kHz, 16-bit stereo), or Ogg Vorbis (44.1 kHz stereo) files. MP3 audio tracks are not supported.
+Geargrafx supports `chd`, `cue/bin`, `cue/img`, and `cue/iso` CD-ROM images. CUE audio tracks can use raw BIN, WAV and FLAC (44.1 kHz, 16-bit stereo), or Ogg Vorbis (44.1 kHz stereo) files. MP3 and Opus audio tracks are not supported.
 
 MMI images support NEC LaserActive LD-ROM² and compatible CD-ROM media. Loading `.mmi` files requires a 64-bit core. Load the MMI file directly; disc and side selection is available through RetroArch's disk controls.
 
