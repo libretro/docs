@@ -14,11 +14,12 @@ Gearsystem is an open source, cross-platform Sega Master System, Game Gear, SG-1
 - Accurate VDP emulation, including timing and VDP specifics for SMS, SMS2, GG and TMS9918 modes.
 - Support for YM2413 (OPLL) FM sound chip.
 - Light Phaser, Paddle Control and Sports Pad support.
+- SegaScope 3-D Glasses support: single eye, side by side (full or half) for VR headsets, XR glasses and 3D TVs, and red/cyan anaglyph.
 - Game Gear Link Cable (Gear-to-Gear) support with two systems, independent controllers, configurable screens and audio, and two-ROM subsystem loading.
 - Internal database for ROM detection.
 - Battery-backed RAM save support.
 - Game Genie and Pro Action Replay cheat support.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Gearsystem core has been authored by
 
@@ -126,9 +127,11 @@ The Gearsystem core saves/loads to/from these directories.
 - Overscan uses a width of 256, 284 or 320 pixels and a height of 240 lines for NTSC or 288 lines for PAL. It also applies to Game Gear SMS mode, but not native Game Gear mode
 - Left-bar cropping removes 8 pixels from Master System Mode 4 output when overscan is disabled or set to Top+Bottom
 - Linked mode displays 320x144 horizontally, 160x288 vertically, or 160x144 when only one screen is selected
-- The Gearsystem core's max width is 320
+- 3D Glasses side by side modes double the base width
+- The Gearsystem core's max width is 640
 - The Gearsystem core's max height is 288
 - The Gearsystem core uses square pixels by default (4:3 at 256x192 and 10:9 at 160x144); the ['Aspect Ratio' core option](#core-options) can override this
+- In 3D Glasses *Side by Side (Full)* the aspect ratio is twice that of one eye, and in *Side by Side (Half)* it is that of one eye
 - Linked mode always uses square pixels: 20:9 for two horizontal screens, 5:9 for two vertical screens, and 10:9 for a single screen
 
 ## Game Gear Link Cable
@@ -273,13 +276,22 @@ Settings marked (restart) take effect after restarting or reloading the content.
 
 	Set the volume of the YM2413 (OPLL) FM sound chip: 0 mutes it, 100 is the normal level and 200 doubles it.
 
-- **3D Glasses** [gearsystem_glasses] (**Both Eyes / OFF**|Left Eye|Right Eye)
+- **3D Glasses** [gearsystem_glasses] (**Both Eyes / OFF**|Left Eye|Right Eye|Side by Side (Full)|Side by Side (Half)|Anaglyph (Red/Cyan))
 
-	For games with 3D glasses support this option will let you choose to display only left or right eye.
+    For games with 3D glasses support this option will let you choose to display only left or right eye, or both eyes in a stereoscopic format.
 
     - *Both Eyes / OFF* is required for games with NO 3D support or if you want to display both eyes in 3D games.
     - *Left Eye* displays the left eye only.
     - *Right Eye* displays the right eye only.
+    - *Side by Side (Full)* displays both eyes next to each other, keeping the aspect ratio of each eye. Use it with XR glasses in 3D mode and with VR players set to full side by side.
+    - *Side by Side (Half)* displays both eyes next to each other, squeezed into the aspect ratio of one eye. Use it with 3D TVs and with VR players set to half side by side.
+    - *Anaglyph (Red/Cyan)* combines both eyes for red/cyan glasses.
+
+    Games that are not using the 3D glasses are shown on both eyes.
+
+- **3D Glasses Swap Eyes** [gearsystem_glasses_swap] (**Disabled**|Enabled)
+
+    Swap the left and right eyes in the 3D glasses modes. Enable it if the depth looks inverted.
 
 - **Allow Up+Down / Left+Right** [gearsystem_up_down_allowed] (**Disabled**|Enabled)
 
