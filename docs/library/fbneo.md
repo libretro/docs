@@ -20,13 +20,13 @@ The libretro core provides wide compatibility with platforms and features suppor
 ## Difference from MAME
 
 FBNeo strives for accuracy, just like MAME. There are some arcade boards where one or the other will be more accurate, but for the most part they should be equally accurate.
-The main difference with MAME is that FBNeo doesn't mind including "quality of life" hacks, while MAME is mostly focused on preservation and documentation. "Quality of life" hacks include things like :
+The main difference with MAME is that FBNeo doesn't mind including "quality of life" hacks, while MAME is more focused on preservation and documentation. "Quality of life" hacks include things like :
 
 * improving original game's sound (some games like "Burger Time" have noise which was clearly unintended by their developers, we are removing it)
 * implementing alternative colors for games where the colors don't look right (sometimes there are controversies about which colors are right for an arcade board, like "Tropical Angel", we implement alternative colors as dipswitches)
 * having control alternatives that didn't exist on original cabinet (play rotary stick games like twin-stick shooters, use lightguns in "Rambo 3", use simplified 8-way directional controls for "Battlezone", ...)
 * improving the gaming experience by cutting what we deem as unnecessary aspect of emulation (you don't have to spend 20 minutes "installing" CPS-3 games, neither 100s loading Deco Cassette games)
-* reducing hardware requirements by cutting what we deem as unnecessary corners in the emulation code
+* reducing hardware requirements by cutting what we deem as unnecessary corners in the emulation code (idle loop where the game does absolutely nothing aside from wasting resources, ...)
 * supporting popular romhacks
 
 Note: some of those "quality of life" hacks might be doable with programming skills and lua language on MAME
@@ -138,18 +138,24 @@ It also requires usage of specific romsets, meaning the rom must have the expect
 
 You can use specific folder's name for detection, it's the easiest and recommended method, especially if you are using RetroArch playlists or if your device is not compatible with subsystems (android and consoles) :
 
+* Atari 2600 : `a2600` | `atari2600`
+* Bally Astrocade : `astro` | `astrohome` | `astrocade`
 * CBS ColecoVision : `coleco` | `colecovision`
 * Fairchild ChannelF : `chf` | `channelf`
 * MSX 1 : `msx` | `msx1`
 * Nec PC-Engine : `pce` | `pcengine`
+* Nec PC-Engine CD : `pcecd`
 * Nec SuperGrafX : `sgx` | `supergrafx`
 * Nec TurboGrafx-16 : `tg16`
 * Nintendo Entertainment System : `nes`
 * Nintendo Family Disk System : `fds`
 * Super Nintendo Entertainment System : `snes`
+* Nintendo Game Boy Advance : `gba`
+* Sega 32X : `s32x` | `32x` | `sega32x`
 * Sega GameGear : `gamegear`
 * Sega Master System : `sms` | `mastersystem`
 * Sega Megadrive : `megadriv` | `megadrive` | `genesis`
+* Sega CD : `segacd`
 * Sega SG-1000 : `sg1000`
 * SNK Neo-Geo Pocket : `ngp`
 * SNK Neo-Geo CD : `neocd`
@@ -157,18 +163,24 @@ You can use specific folder's name for detection, it's the easiest and recommend
 
 You can also emulate consoles by prefixing the name of the roms with `XXX_` and removing the `zip|7z` extension in the command line, or adding the `--subsystem XXX` argument, here is the list of available prefixes :
 
+* Atari 2600 : `a26`
+* Bally Astrocade : `astro`
 * CBS ColecoVision : `cv`
 * Fairchild ChannelF : `chf`
 * MSX 1 : `msx`
 * Nec PC-Engine : `pce`
+* Nec PC-Engine CD : `pcecd`
 * Nec SuperGrafX : `sgx`
 * Nec TurboGrafx-16 : `tg`
 * Nintendo Entertainment System : `nes`
 * Nintendo Family Disk System : `fds`
 * Super Nintendo Entertainment System : `snes`
+* Nintendo Game Boy Advance : `gba`
+* Sega 32X : `s32x`
 * Sega GameGear : `gg`
 * Sega Master System : `sms`
 * Sega Megadrive : `md`
+* Sega CD : `segacd`
 * Sega SG-1000 : `sg1k`
 * SNK Neo-Geo Pocket : `ngp`
 * SNK Neo-Geo CD : `neocd`
@@ -189,12 +201,15 @@ The following bios romsets are required for some of the emulated arcade systems 
 
 | Romset name | Note                                       |
 |-------------|--------------------------------------------|
+| atarisy1    | Atari System 1 BIOS                        |
 | bubsys      | Bubble System BIOS                         |
 | cchip       | C-Chip Internal ROM                        |
 | decocass    | DECO Cassette System BIOS                  |
 | isgsm       | ISG Selection Master Type 2006 System BIOS |
+| konamigx    | System GX                                  |
 | midssio     | Midway SSIO Sound Board Internal ROM       |
-| msx         | MSX1 System BIOS                           |
+| model1io    | Sega Model 1 I/O Board BIOS                |
+| model1io2   | Sega Model 1 I/O Board (Advanced) BIOS     |
 | namcoc69    | Namco C69 BIOS                             |
 | namcoc70    | Namco C70 BIOS                             |
 | namcoc75    | Namco C75 BIOS                             |
@@ -202,12 +217,15 @@ The following bios romsets are required for some of the emulated arcade systems 
 | nmk004      | NMK004 Internal ROM                        |
 | pgm         | PGM System BIOS                            |
 | skns        | Super Kaneko Nova System BIOS              |
+| system22    | Namco System 22 / Super System 22 (Bios)   |
+| systemy2    | System Board Y2 (BIOS)                     |
 | ym2608      | YM2608 Internal ROM                        |
 
 The following bios romsets are required for some of the emulated non-arcade systems :
 
 | Romset name | Note                     |
 |-------------|--------------------------|
+| astrocde    | Bally Astrocade BIOS     |
 | channelf    | Fairchild Channel F BIOS |
 | coleco      | ColecoVision System BIOS |
 | dsp1        | SNES DSP-1               |
@@ -216,78 +234,28 @@ The following bios romsets are required for some of the emulated non-arcade syst
 | dsp3        | SNES DSP-3               |
 | dsp4        | SNES DSP-4               |
 | fdsbios     | FDS System BIOS          |
+| gba         | Game Boy Advance BIOS    |
+| msx         | MSX1 System BIOS         |
 | neocdz      | Neo Geo CDZ System BIOS  |
 | ngp         | NeoGeo Pocket BIOS       |
+| segacd      | Sega CD BIOS             |
 | spectrum    | ZX Spectrum BIOS         |
 | spec128     | ZX Spectrum 128 BIOS     |
 | spec1282a   | ZX Spectrum 128 +2a BIOS |
 | st010       | SNES Seta ST010          |
 | st011       | SNES Seta ST011          |
+| st018       | SNES Seta ST018          |
+| scdsys      | PCE CD BIOS              |
 
 ## Samples
 
 Samples should be put under `SYSTEM_DIRECTORY/fbneo/samples`.
 
-Here is a list of samples currently in use :
+You can get the list of samples (and download some of them) [here](https://wiki.neo-source.com/downloads).
 
-| Sample name  | Note                                                                   |
-|--------------|------------------------------------------------------------------------|
-| ad59mc07     | Known as `equites` in MAME                                             |
-| blockade     |                                                                        |
-| buckrog      |                                                                        |
-| carnival     |                                                                        |
-| cheekyms     | Not from MAME                                                          |
-| circus       |                                                                        |
-| crash        |                                                                        |
-| congo        |                                                                        |
-| deathnlead   | Not from MAME, megadrive                                               |
-| depthch      |                                                                        |
-| digger       | Not from MAME                                                          |
-| dkongjr      |                                                                        |
-| dkong        |                                                                        |
-| donpachi     | Not from MAME, optional, replace OG music by HQ music, requires dipsw. |
-| elim2        |                                                                        |
-| fantasy      |                                                                        |
-| galaga       |                                                                        |
-| gaplus       |                                                                        |
-| gridlee      |                                                                        |
-| heiankyo     | Not from MAME                                                          |
-| invaders     |                                                                        |
-| invds        | Not from MAME                                                          |
-| invinco      |                                                                        |
-| journey      |                                                                        |
-| mario        |                                                                        |
-| mmagic       |                                                                        |
-| natodef      |                                                                        |
-| nitedrvr     | Not from MAME                                                          |
-| nsub         |                                                                        |
-| paprium      | Not from MAME, megadrive, huge usage of disk space and ram (2.1GB)     |
-| qbert        |                                                                        |
-| radarscp     | Not from MAME                                                          |
-| rallyx       |                                                                        |
-| reactor      |                                                                        |
-| safarir      |                                                                        |
-| sasuke       |                                                                        |
-| seawolf      |                                                                        |
-| sfz3mix      | Not from MAME, optional, replace OG music by HQ music, no dipsw.       |
-| sharkatt     |                                                                        |
-| sidetrac     | Not from MAME                                                          |
-| sot4w        | Not from MAME, megadrive                                               |
-| spacefb      |                                                                        |
-| spacfury     |                                                                        |
-| stinger      | Not from MAME                                                          |
-| subroc3d     |                                                                        |
-| targ         |                                                                        |
-| thehand      |                                                                        |
-| thief        |                                                                        |
-| tr606drumkit | Not from MAME                                                          |
-| turbo        |                                                                        |
-| twotiger     |                                                                        |
-| vanguard     |                                                                        |
-| xevious      |                                                                        |
-| zaxxon       |                                                                        |
-| zektor       |                                                                        |
-| zerohour     |                                                                        |
+Notes:
+* `donpachi` replaces original chip tune by high quality OST, it requires to be enabled in dipswitches.
+* `sfz3mix` replaces original chip tune by high quality OST.
 
 ## Hiscores
 
@@ -303,7 +271,7 @@ This core widely supports the RetroArch input latency reduction features, with *
 
 Proper support for **runahead second instance** is not guaranteed because it doesn't exist in standalone FBNeo unlike the other methods.
 
-Note : There seems to be possible conflicts when rewind is active simultaneously, see https://github.com/libretro/RetroArch/issues/16374.
+Note : ~~There seems to be possible conflicts when rewind is active simultaneously, see https://github.com/libretro/RetroArch/issues/16374.~~ Edit 2026-05-12: this bug is seemingly fixed.
 
 ## RetroAchievements
 
@@ -347,7 +315,7 @@ Rarely you could get a "Failed initializing driver" message, this is something y
 
 ### Is XXX supported ?
 
-You can check the [dats](https://github.com/libretro/FBNeo/tree/master/dats/) or [gamelist.txt](https://raw.githubusercontent.com/libretro/FBNeo/refs/heads/master/gamelist.txt) to see if a game is supported.
+You can check our wiki's [game list](https://wiki.neo-source.com/database/list).
 
 We don't accept requests for supporting a game, and questions regarding the lack of support for a game are also regarded as requesting for its support.
 One exception to that rule would be for consoles/computers we already support, and you should make that request [here](https://neo-source.com/index.php?topic=3656.0).
@@ -398,10 +366,16 @@ Your hardware is probably too slow to run the game with your current settings. T
 * Try setting a value for frameskip in core options (note : "Fixed" frameskip is recommended, the other methods don't seem to be nearly as reliable).
 * Try lowering CPU clock in core options (note : some games don't support this feature).
 * Try lowering audio settings in the core options.
-* With m68k games (most boards from the late 80s and early 90s) on arm platforms, you can try enabling cyclone in core options, however this is really a last resort since some games won't work properly with this, furthermore it's causing savestates incompatibilities.
+* With m68k games (most boards from the late 80s and early 90s) on arm platforms, you can try enabling cyclone in core options as a last resort.
 * If it is not enough, upgrade/overclock your hardware, or use another core.
 
 We won't accept requests for "making the core faster", as far as we are concerned this core has a good balance between accuracy & speed, and for the most part will already run really well on low-end devices (rpi3, ...).
+
+Additional notes about cyclone:
+It is a dynamic recompiler for emulating the m68k cpu on arm 32-bits platform.
+Some games won't work with it, furthermore it's causing savestates incompatibilities.
+It is meant for older and ultra-low-end arm devices (the likes of rpi1), other arm devices really shouldn't use this (generally they are 64-bits hence can't).
+It is mostly unsupported (standalone and other platforms don't use this), so use it at your own risk. **Don't report issues if you are using it.**
 
 ### Why does game XXX have choppy sound ?
 
@@ -409,19 +383,18 @@ Most likely for the same reason as above.
 
 ### Why does game XXX run faster in MAME2003/MAME2010 ?
 
-Overall, FBNeo is slower than old MAME version, because it's more accurate, meaning graphics, sound and gameplay are more likely to be faithful to the real machine.
+On average, FBNeo might be slower than old MAME version, because it's more accurate, meaning graphics, sound and gameplay are more likely to be faithful to the real machine.
 This libretro port also supports various features which are usually buggy or totally missing in MAME cores (runahead, netplay, rewind, retroachievements, ...), those features might require additional resources.
 
-### How do i launch a neogeo CD game ?
+### How do i launch a CD game ?
 
 There are several things to know :
 
 * You need to follow the instructions about [emulating consoles](#emulating-consoles-and-computers)
-* You need a copy of the `neocdz.zip` and `neogeo.zip` bioses
-* The supported format is single file MODE1/2352 cue/bin (the format where there is one .cue file with one single .bin file). Use "CDMage" to convert your dump if needed. **It must not be compressed**
+* You need the corresponding bioses in your FBNeo bios folder : `neocdz.zip` and `neogeo.zip` for neogeo CD, `scdsys.zip` for PCE CD
+* The image must not be compressed
 
-You can convert your unsupported dumps by following this tutorial :
-
+As of august 2026, all image formats should be supported. Previously you needed a MODE1/2352 DAO dump (one .cue file and **one** .bin file), and the following method could be used to convert them :
 * Get [CDMage 1.02.1 (beta)](https://www.videohelp.com/software/CDMage) (freeware & no ads). **Don't get CDMage 1.01.5, it doesn't have the "Save As" function**
 * File > Open > select your dump (NB : always choose the .cue file if there is one)
 * File > Save As > write the name of your new file
@@ -430,7 +403,9 @@ You can convert your unsupported dumps by following this tutorial :
 
 ### Why can't i launch Killer instinct ? I heard it's supported.
 
-That driver was disabled, it didn't meet our quality criteria. There are no plans for fixing it at the moment.
+~~That driver was disabled, it didn't meet our quality criteria. There are no plans for fixing it at the moment.~~
+
+As of october 2026, Killer Instinct was promoted back to working state.
 
 ### Where is the hires dipswitch on vector games ? It seems gone.
 
@@ -464,7 +439,7 @@ If you are comparing this to FBNeo standalone, you must be warned that the libre
 By default standalone has 44100 samplerate and both interpolations off, and that's what you should set in core options if you want the same audio output.
 
 Last but not least, you might also want to make sure you are running the game at the correct speed, most crt games don't run at 60Hz and if you want the proper refresh rate to be emulated you'll need to make sure `Video Settings > Force 60Hz` isn't enabled in core options and `Settings > Video > Synchronization > Sync to Exact Content Framerate` is enabled (`vrr_runloop_enable = "true"` in `retroarch.cfg`).
-Please note that it'll likely cause frame duping if your hardware is not compatible with VRR (Variable Refresh Rate), in which case you'll have to make a choice between animation smoothness and correct refresh rate.
+Please note that it'll likely cause frame duping if your video hardware (video card, screen) is not compatible with VRR (Variable Refresh Rate), in which case you'll have to make a choice between animation smoothness and correct refresh rate.
 
 ### Why do i get a black screen and/or can't i change bios in neogeo games ?
 
@@ -532,6 +507,7 @@ Open your `retroarch.cfg` file and look for `system_directory`, or check `Settin
 
 - [Official FBNeo forum](https://neo-source.com/)
 - [Official FBNeo github repository](https://github.com/finalburnneo/FBNeo)
+- [Wiki and game list](https://wiki.neo-source.com/)
 - [Libretro FBNeo github repository](https://github.com/libretro/FBNeo)
 - [[GUIDE] Setting up RetroArch playlists with FBNeo](https://neo-source.com/index.php?topic=3725.0)
 - [Gameplay Videos](https://www.youtube.com/playlist?list=PLRbgg4gk_0IfsAHeGqGD-DkRzI87q7V_Q)
