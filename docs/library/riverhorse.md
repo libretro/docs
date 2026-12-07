@@ -225,11 +225,11 @@ The Riverhorse core has the following option(s) that can be tweaked from the cor
 
     Runs the CPU faster than the console. Can speed up slow games or break them.
 
-- **CD-ROM Read Speed** [riverhorse_cdrom_read_speedup] (**1x (Console)**|2x|4x|8x|Maximum)
+- **CD-ROM Read Speed** [riverhorse_cdrom_read_speedup] (1x (Console)|**2x**|4x|8x|Maximum)
 
-    Reads data faster than the console to shorten loads.
+    Reads data faster than the console to shorten loads. Games known to break with faster reads still run at console speed.
 
-- **CD-ROM Seek Speed** [riverhorse_cdrom_seek_speedup] (**1x (Console)**|2x|4x|8x|Maximum)
+- **CD-ROM Seek Speed** [riverhorse_cdrom_seek_speedup] (1x (Console)|**2x**|4x|8x|Maximum)
 
     Seeks faster than the console to shorten loads.
 
