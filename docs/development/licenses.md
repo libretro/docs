@@ -152,6 +152,7 @@ See below for a summary of the licenses behind RetroArch and its cores:
 | [Imageviewer](../library/imageviewer.md)				  	   | [MIT](https://github.com/libretro/RetroArch/blob/master/cores/libretro-imageviewer/LICENSE)                                                                                       |                |
 | [JollyCV](../library/jollycv.md)                                                 | [BSD-3-Clause, MIT](https://github.com/libretro/jollycv/blob/master/LICENSE)     |                |
 | [Kronos](../library/kronos.md)						   | [GPLv2](https://github.com/libretro/yabause/blob/kronos/yabause/COPYING)                  |                |
+| [LavaXEmu](../library/lavaxemu.md) | [GPL-2.0-or-later](https://github.com/AloysHF/LavaXEmu/blob/master/LICENSE) |                |
 | [LowRES NX](../library/lowres_nx.md)				                	   | [zlib](https://github.com/timoinutilis/lowres-nx/blob/master/LICENSE)                     |                |
 | [Lutro](../library/lutro.md)				                	   | [MIT](https://github.com/libretro/libretro-lutro/blob/master/LICENSE)                     |                |
 | M2000                                                                            | [GPLv3](https://github.com/p2000t/M2000/blob/main/LICENSEE)                               |                |
