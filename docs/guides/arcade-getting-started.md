@@ -88,7 +88,7 @@ Last but not least, most of the arcade cores have no real maintainer and are mos
 * uses the latest known good romsets
 * is reasonably fast
 * has a support team
-* doesn't support 3D games, support fewer 2D games than MAME
+* supports fewer games than MAME
 * keeps adding support for new games, including a lot of hacks and homebrews
 
 #### MAME 2003-Plus
@@ -96,7 +96,6 @@ Last but not least, most of the arcade cores have no real maintainer and are mos
 * is quite fast, this fork was originally meant by the author to run on a pentium III @ 733mhz (Xbox OG)
 * doesn't have fixed romsets, doesn't always use latest known good romsets either
 * has a support team
-* supports a few classics that aren't supported yet in FinalBurn Neo
 * keeps adding support for new games
 
 #### MAME (current)
