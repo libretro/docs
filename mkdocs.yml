@@ -383,6 +383,8 @@ nav:
         - 'Watara - Supervision (Potator)': 'library/potator.md'
       - 'Wenquxing Emulation':
         - 'Wenquxing - Electronic Dictionary (WQXEmu)': 'library/wqxemu.md'
+      - 'LavaX Emulation':
+        - 'LavaX (LavaXEmu)': 'library/lavaxemu.md'
       - 'MegaDuck Emulation':
         - 'Welback Holdings - Mega Duck (SameDuck)': 'library/sameduck.md'
     - 'Core Library: Game and Scripting Engines':

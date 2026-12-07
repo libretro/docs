@@ -127,6 +127,7 @@
 | [Jump 'n Bump](../library/jumpnbump.md) | Game engine            | A reimplementation of the engine of Jump 'n Bump, a open-source MS-DOS multiplayer video game by Brainchild Design |
 | [Kronos](../library/kronos.md) | Sega Saturn/ST-V       | A port of the Kronos, which is itself a fork of Yabause emulator |
 | [linuxloader](../library/linuxloader.md) | Sega Lindbergh | A libretro core for Sega Lindbergh games, built on Linux Loader |
+| [LavaXEmu](../library/lavaxemu.md) | LavaX | An emulator for the LavaX bytecode VM used by feature-phone .lav programs and .pac packages |
 | [LowRes NX](../library/lowres_nx.md) | Game engine            | A port of the LowRes NX fantasy console to libretro |
 | [LRPS2](../library/lrps2.md)               | Sony PlayStation 2     | A hard fork/derivative of the mature and highly-compatible PCSX2 Playstation 2 emulator to libretro |
 | [Lutro](../library/lutro.md) | Game engine            | An experimental Lua game framework for libretro, based on a subset of the LOVE API |
