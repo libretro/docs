@@ -379,6 +379,8 @@ nav:
         - 'Thomson - MO/TO (Theodore)': 'library/theodore.md'
       - 'VM Labs Emulation':
         - 'VM Labs - NUON (Nuance)': 'library/nuance.md'
+      - 'VXP Emulation':
+        - 'VXP (VxpEmu)': 'library/vxpemu.md'
       - 'Watara Emulation':
         - 'Watara - Supervision (Potator)': 'library/potator.md'
       - 'Wenquxing Emulation':
