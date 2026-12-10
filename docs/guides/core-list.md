@@ -95,6 +95,7 @@
 | [FreeIntv](../library/freeintv.md) | Mattel Intellivision   | A libretro emulation core for the Mattel Intellivision computer (but not the Entertainment Computer System or Intellivoice) |
 | [Frodo](../library/frodo.md) | Commodore C64          |                    |
 | [FS-UAE](../library/fsuae.md) | Commodore Amiga        | A port of the FS-UAE Amiga emulator to libretro |
+| [Funacan](../library/funacan.md) | Funtech Super A'Can | Emulates the Funtech Super A'Can with original BIOS boot, UM6618 video and UM6619 audio. |
 | [Fuse](../library/fuse.md) | Sinclair ZX Spectrum   | A port of the Fuse Unix Spectrum Emulator to libretro, this core supports many Spectrum, Timex, Pentagon and Scorpion variants |
 | [Galaksija](../library/galaksija.md) | Galaksija              | Galaksija (Galaxy) was a low-cost home computer released in 1983 in the former Yugoslav countries as a build-it-yourself kit |
 | [GAM4980](../library/gam4980.md) | BBK 4980/4988/5980 electronic dictionary | BBK Longman A4980 emulator for libretro |

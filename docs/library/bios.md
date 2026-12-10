@@ -59,6 +59,7 @@ DS                            | melonDS DS         | [BIOS information](melonds_
 Elektronika - BK-0010/BK-0011 | bk                 | [BIOS information](bk.md#bios)
 Enterprise 128                | ep128emu           | [BIOS information](ep128emu.md#bios)
 FM Towns                      | Geartowns          | [BIOS information](geartowns.md#bios)
+Funtech Super A'Can           | Funacan            | [BIOS information](funacan.md#bios)
 GameBoy/GameBoy Color         | Emux GB            | [BIOS information](emux_gb.md#bios)
 GameBoy/GameBoy Color         | Gambatte           | [BIOS information](gambatte.md#bios)
 GameBoy/GameBoy Color         | Gearboy            | [BIOS information](gearboy.md#bios)
