@@ -377,6 +377,8 @@ nav:
         - 'Texas Instruments - TI-83 (Numero)': 'library/numero.md'
       - 'Thomson Emulation':
         - 'Thomson - MO/TO (Theodore)': 'library/theodore.md'
+      - 'Tiger Emulation':
+        - 'Tiger - Game.com (Cub Spiele.Com)': 'library/cubspielecom.md'
       - 'VM Labs Emulation':
         - 'VM Labs - NUON (Nuance)': 'library/nuance.md'
       - 'Watara Emulation':
