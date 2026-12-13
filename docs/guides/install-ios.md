@@ -19,7 +19,7 @@ You can still sideload the app onto your devices if you want. There are 4 ways o
 
 - Jailbreaking, not something covered here
 - Build RetroArch from source using Xcode, as described [here](../development/retroarch/compilation/ios.md)
-- Using a third party tool such as [AltStore](https://altstore.io/) that can install a built application by performing many of the same actions Xcode performs.
+- Using a third party tool such as [AltStore](https://altstore.io/) or [BeamIPA](https://beamipa.app/install) (macOS & Windows, including wireless Apple TV installs for `RetroArchTV.ipa`) that can install a built application by performing many of the same actions Xcode performs.
 - Use Xcode with a developer account to load the IPA file directly, employing a signing tool like [iOS App Signer](https://www.iosappsigner.com/)
 
 <!-- prettier-ignore -->
@@ -70,6 +70,12 @@ You cannot add or update cores after installation as they are signed executables
 1. Hold Option (macOS) or Left Shift (Windows) when clicking the AltServer icon to reveal new "Sideload .ipa…" menu option
 1. Select the device you want to install RetroArch on (must be on the same Wi-Fi network as AltServer)
 1. Enter the email and password for your Apple ID
+
+##### BeamIPA (macOS & Windows)
+
+1. Install [BeamIPA](https://beamipa.app/guides/how-to-sideload-on-windows) on macOS or Windows 10/11.
+2. Select your iPhone/iPad (USB or Wi-Fi) or pair your Apple TV wirelessly via 4-digit PIN (no USB-C cable required).
+3. Import the downloaded `RetroArch.ipa` or `RetroArchTV.ipa` (or open directly via [BeamIPA Web Installer](https://beamipa.app/install?url=https://buildbot.libretro.com/nightly/apple/tvos-arm64/RetroArchTV.ipa)) to sign and install.
 
 ## Using RetroArch
 
