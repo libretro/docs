@@ -38,4 +38,5 @@ Name | Author(s) |  Description
 [sdlarch](https://github.com/heuripedes/sdlarch) | heuripedes | Small frontend providing video, audio and basic input to run basic libretro cores. Built on SDL.
 [URetro](https://github.com/QuarkTheAwesome/URetro) | | Nintendo WiiU frontend
 [Vintage Simulator](https://github.com/runvnc/vintagesimulator.com) | runvnc | 3D Lua-programmable libretro frontend supporting many 3D formats, some Cairo graphics, physics, emulation control with scripts
+[VyperDrive](https://github.com/InZane84/VyperDrive) | InZane84 | Libretro frontend in Python built with PySDL2 and ImGui. Supports software, OpenGL, and Vulkan core rendering. GLSL/GLSLP shaders, save states, and a built-in core downloader.
 [ZMZ](https://github.com/Alcaro/ZMZ) | Alcaro | Abandoned | Fork of [ZSNES](http://www.zsnes.com/) that rips out its emulation code, using libretro instead. Due to ZSNES being inflexible, ZMZ became quite a bit of a mess.
