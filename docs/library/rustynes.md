@@ -21,6 +21,8 @@ The RustyNES core is licensed under
 
 - GPL-3.0-or-later
 
+The core also contains third-party code under the MIT and ISC licences. The licence text and the third-party notices are embedded in the core library itself (the `rustynes_license_text` and `rustynes_notice_text` symbols), and are published in the RustyNES repository as [LICENSE](https://github.com/doublegate/RustyNES/blob/main/LICENSE) and [NOTICE](https://github.com/doublegate/RustyNES/blob/main/NOTICE).
+
 A summary of the licenses behind RetroArch and its cores can be found [here](../development/licenses.md).
 
 ## Extensions
