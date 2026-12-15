@@ -29,3 +29,6 @@ The most important function exclusive to the Quick Menu (aside from `Resume Cont
 
 ### Disc Control
 Another "exclusive" function that appears with certain cores is swapping discs using the `Disc Control` option: See [Disc Swapping](disc-swapping.md).
+
+### Backdrop
+Draws an image behind the game screen, picked per game, content folder or core, and sets how it is placed: See [Backdrops](backdrops.md).
