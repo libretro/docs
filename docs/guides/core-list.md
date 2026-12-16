@@ -289,3 +289,4 @@
 | [YabaSanshiro](../library/yabasanshiro.md) | Sega Saturn            | A port of the YabaSanshiro, which is itself a fork of Yabause emulator |
 | [Yabause](../library/yabause.md) | Sega Saturn            | A port of the Yabause Sega Saturn emulator to libretro |
 | [zcdi](../library/zcdi.md) | Philips CDi            | Emulates the Philips CD-i Mono-I board and supports the 22ER9141 Digital Video Cartridge |
+| [ZmaeeEmu](../library/zmaeeemu.md) | ZMAEE (掌盟互娱) | An emulator for ZMAEE feature-phone applications (.app packages) |

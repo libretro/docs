@@ -383,6 +383,8 @@ nav:
         - 'MRP (MrpEmu)': 'library/mrpemu.md'
       - 'JRA Emulation':
         - 'JRA (JraEmu)': 'library/jraemu.md'
+      - 'ZMAEE Emulation':
+        - 'ZMAEE (ZmaeeEmu)': 'library/zmaeeemu.md'
       - 'Texas Instruments Emulation':
         - 'Texas Instruments - TI-83 (Numero)': 'library/numero.md'
       - 'Thomson Emulation':
