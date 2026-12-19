@@ -125,6 +125,7 @@
 | Ishiiruka                 | Nintendo GameCube/Wii  |                    |
 | [JAXE](../library/jaxe.md) | CHIP-8/S-CHIP/XO-CHIP  | JAXE is a fully-featured, cross platform XO-CHIP/S-CHIP/CHIP-8 emulator written in C |
 | [JollyCV](../library/jollycv.md) | ColecoVision/CreatiVision/My Vision      | JollyCV is a multi-emulator supporting ColecoVision (including Super Game Module support), CreatiVision, and My Vision |
+| [JraEmu](../library/jraemu.md) | MediaTek apple/JRA     | An emulator for MediaTek apple/JRA feature-phone applications (.jra packages) |
 | [Jump 'n Bump](../library/jumpnbump.md) | Game engine            | A reimplementation of the engine of Jump 'n Bump, a open-source MS-DOS multiplayer video game by Brainchild Design |
 | [Kronos](../library/kronos.md) | Sega Saturn/ST-V       | A port of the Kronos, which is itself a fork of Yabause emulator |
 | [linuxloader](../library/linuxloader.md) | Sega Lindbergh | A libretro core for Sega Lindbergh games, built on Linux Loader |
