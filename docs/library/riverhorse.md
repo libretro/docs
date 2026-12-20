@@ -90,6 +90,8 @@ Frontend-level settings or features that the Riverhorse core respects.
 
 RetroArch cheats take GameShark codes. Native cheats are the codes Riverhorse's cheat database has for the loaded game, switched on in the core options' Cheats category; save them as game options to keep each game's choices. The DualShock's analog light is shown on LED 1 to 8, one per user. RetroArch's softpatching isn't available because the core reads discs from their files; a .ppf patch with the disc image's name is applied by the PPF Patches option instead. RetroArch's Crop Overscan setting is followed while the core's Crop option is on Frontend Setting.
 
+Run-ahead and preemptive frames work with both renderers. Run-ahead's second instance mode needs the core's Renderer option set to Software; with the hardware renderer RetroArch shows a message and uses a single instance instead.
+
 ## Directories
 
 The Riverhorse core's library name is 'Riverhorse'.
