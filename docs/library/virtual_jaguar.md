@@ -9,7 +9,7 @@ description: "RetroArch Virtual Jaguar core (Atari Jaguar): BIOS files, core opt
 
 Virtual Jaguar is the actively maintained Atari Jaguar and Jaguar CD emulator for libretro, continuing the Virtual Jaguar project (originally by David Raingeard of Potato Emulation).
 
-The same core also ships as a [standalone desktop app](https://jaguar.provenance-emu.com/app.html) for Windows, macOS and Linux. Downloads, compatibility notes and release builds are on the [project website](https://jaguar.provenance-emu.com).
+The same core also ships as a [standalone desktop app](https://virtualjaguar.org/app.html) for Windows, macOS and Linux. Downloads, compatibility notes and release builds are on the [project website](https://virtualjaguar.org).
 
 No BIOS files are required: the Jaguar boot ROM and CD BIOS images are embedded in the core. The core supports Jaguar CD (CUE/BIN, CDI, CHD) with Memory Track saves and audio-CD / Virtual Light Machine playback, the Jaguar GameDrive (JagGD) flash cartridge, JagLink/CatBox network play over TCP or RetroArch netplay, a high-level BIOS that lets most commercial titles boot without a real BIOS image, save states, SRAM, cheat codes and RetroAchievements. Enhancement options include M68K/RISC clock scaling (overclock) for framerate-limited games, full-precision 'True Color' gouraud shading, and 2x internal resolution. The accurate blitter is SIMD-accelerated (SSE2 on x86, NEON on ARM); the Blitter core option can be set to 'Fast' to trade some accuracy for additional speed on lower-end hardware.
 
@@ -594,8 +594,8 @@ Audio CDs (as CUE/BIN images) play through the Jaguar CD's Virtual Light Machine
 
 ## External Links
 
-- [Virtual Jaguar website](https://jaguar.provenance-emu.com)
-- [Virtual Jaguar standalone desktop app](https://jaguar.provenance-emu.com/app.html)
+- [Virtual Jaguar website](https://virtualjaguar.org)
+- [Virtual Jaguar standalone desktop app](https://virtualjaguar.org/app.html)
 - [Libretro Virtual Jaguar Github Repository](https://github.com/libretro/virtualjaguar-libretro)
 - [Report Libretro Virtual Jaguar Core Issues Here](https://github.com/libretro/virtualjaguar-libretro/issues)
 - [Libretro Virtual Jaguar Core info file](https://github.com/libretro/libretro-core-info/blob/master/virtualjaguar_libretro.info)
