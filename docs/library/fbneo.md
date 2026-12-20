@@ -7,9 +7,9 @@ description: "RetroArch FinalBurn Neo core: BIOS files. FinalBurn Neo (also refe
 
 ## Note about this document
 
-It mostly assumes you are using RetroArch as your libretro frontend, some specific instructions might differ if you are using another frontend.
+It mostly assumes you are using the latest version of RetroArch as your libretro frontend, and the latest version of the FBNeo libretro core, some information might differ if you are using another frontend or outdated software.
 
-It also assumes you are already knowledgeable about arcade emulation and its quirks. If you aren't, you should be reading [getting started with arcade emulation](https://docs.libretro.com/guides/arcade-getting-started/) first.
+It also assumes you are already knowledgeable about arcade emulation and its quirks. If not, your first step should be to read [getting started with arcade emulation](https://docs.libretro.com/guides/arcade-getting-started/).
 
 ## Background
 
@@ -134,7 +134,7 @@ The following device types are mostly WIP, they haven't been thoroughly tested a
 
 ## Emulating consoles and computers
 
-It also requires usage of specific romsets, meaning the rom must have the expected crc/size, and be packaged in an archive with a specific name ([the instructions to build those romsets aren't different from arcade](#building-romsets-for-fbneo)).
+For non-CD systems, it requires the usage of specific romsets, meaning the rom must have the expected crc/size, and be packaged in an archive with a specific name ([the instructions to build those romsets aren't different from arcade](#building-romsets-for-fbneo)).
 
 You can use specific folder's name for detection, it's the easiest and recommended method, especially if you are using RetroArch playlists or if your device is not compatible with subsystems (android and consoles) :
 
@@ -157,6 +157,7 @@ You can use specific folder's name for detection, it's the easiest and recommend
 * Sega Megadrive : `megadriv` | `megadrive` | `genesis`
 * Sega CD : `segacd`
 * Sega SG-1000 : `sg1000`
+* Sony Playstation : `psx`
 * SNK Neo-Geo Pocket : `ngp`
 * SNK Neo-Geo CD : `neocd`
 * ZX Spectrum : `spectrum` | `zxspectrum`
@@ -182,6 +183,7 @@ You can also emulate consoles by prefixing the name of the roms with `XXX_` and 
 * Sega Megadrive : `md`
 * Sega CD : `segacd`
 * Sega SG-1000 : `sg1k`
+* Sony Playstation : `psx`
 * SNK Neo-Geo Pocket : `ngp`
 * SNK Neo-Geo CD : `neocd`
 * ZX Spectrum : `spec`
@@ -204,6 +206,16 @@ The following bios romsets are required for some of the emulated arcade systems 
 | atarisy1    | Atari System 1 BIOS                        |
 | bubsys      | Bubble System BIOS                         |
 | cchip       | C-Chip Internal ROM                        |
+| coh1000a    | Acclaim ZN-1                               |
+| coh1000c    | Capcom ZN-1                                |
+| coh1000t    | Taito FX-1                                 |
+| coh1000w    | Time Warner ZN-1                           |
+| coh1001l    | Atlus ZN-1                                 |
+| coh1002e    | Eighting / Raizing ZN-1                    |
+| coh1002m    | Tecmo TPS System                           |
+| coh1002v    | Video System ZN-1                          |
+| coh3002c    | Capcom ZN-2                                |
+| coh3002t    | Taito G-NET                                |
 | decocass    | DECO Cassette System BIOS                  |
 | isgsm       | ISG Selection Master Type 2006 System BIOS |
 | konamigx    | System GX                                  |
@@ -238,6 +250,7 @@ The following bios romsets are required for some of the emulated non-arcade syst
 | msx         | MSX1 System BIOS         |
 | neocdz      | Neo Geo CDZ System BIOS  |
 | ngp         | NeoGeo Pocket BIOS       |
+| psx         | Sony PlayStation         |
 | segacd      | Sega CD BIOS             |
 | spectrum    | ZX Spectrum BIOS         |
 | spec128     | ZX Spectrum 128 BIOS     |
@@ -270,8 +283,6 @@ Runahead now works with hiscores, it'll require fairly recent version of the cor
 This core widely supports the RetroArch input latency reduction features, with **runahead single instance** and **preemptive frames** being the recommended methods.
 
 Proper support for **runahead second instance** is not guaranteed because it doesn't exist in standalone FBNeo unlike the other methods.
-
-Note : ~~There seems to be possible conflicts when rewind is active simultaneously, see https://github.com/libretro/RetroArch/issues/16374.~~ Edit 2026-05-12: this bug is seemingly fixed.
 
 ## RetroAchievements
 
@@ -391,21 +402,9 @@ This libretro port also supports various features which are usually buggy or tot
 There are several things to know :
 
 * You need to follow the instructions about [emulating consoles](#emulating-consoles-and-computers)
-* You need the corresponding bioses in your FBNeo bios folder : `neocdz.zip` and `neogeo.zip` for neogeo CD, `scdsys.zip` for PCE CD
-* The image must not be compressed
-
-As of august 2026, all image formats should be supported. Previously you needed a MODE1/2352 DAO dump (one .cue file and **one** .bin file), and the following method could be used to convert them :
-* Get [CDMage 1.02.1 (beta)](https://www.videohelp.com/software/CDMage) (freeware & no ads). **Don't get CDMage 1.01.5, it doesn't have the "Save As" function**
-* File > Open > select your dump (NB : always choose the .cue file if there is one)
-* File > Save As > write the name of your new file
-* Make sure you select MODE1/2352 in the second drop-down
-* Press OK, wait for the process to finish (a few seconds on my computer), and it’s done !
-
-### Why can't i launch Killer instinct ? I heard it's supported.
-
-~~That driver was disabled, it didn't meet our quality criteria. There are no plans for fixing it at the moment.~~
-
-As of october 2026, Killer Instinct was promoted back to working state.
+* You need the corresponding bioses in your FBNeo bios folder : `neocdz.zip` for Neo-Geo CD, `scdsys.zip` for PC-Engine CD, `segacd` for Sega CD, `psx` for Sony Playstation
+* The image must not be compressed within an archive
+* CHD, CUE, CCD and M3U are supported. There might be some limitations with CUE if the accompanying tracks are compressed.
 
 ### Where is the hires dipswitch on vector games ? It seems gone.
 
