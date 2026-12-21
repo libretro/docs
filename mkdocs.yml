@@ -187,6 +187,7 @@ nav:
         - 'MS - DOS (DOSBox-core)': 'library/dosbox_core.md'
         - 'MS - DOS (DOSBox Pure)': 'library/dosbox_pure.md'
         - 'MS - DOS (DOSBox-SVN)': 'library/dosbox_svn.md'
+        - 'MS - DOS (Geardox)': 'library/geardox.md'
         - 'PC/XT (VirtualXT)': 'library/virtualxt.md'
         - 'PC/AT (My386)': 'library/my386.md'
         - 'PC (PCem)': 'library/pcem.md'

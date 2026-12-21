@@ -120,6 +120,12 @@ To be clear: the cores listed on this page support libretro's memory monitoring 
 
 ### Microsoft
 
+#### DOS
+
+| Core                                               | Supported | Notes |
+|----------------------------------------------------|:---------:|:------|
+| [Geardox](https://github.com/drhelius/Geardox)     | ✔         |       |
+
 #### MSX / MSX2
 
 | Core                                                    | Supported | Notes |

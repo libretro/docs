@@ -44,6 +44,7 @@ This is a list of cores that are related to each other in some way.
 
 - [MS - DOS (DOSBox)](../library/dosbox.md)
 - [MS - DOS (DOSBox Pure)](../library/dosbox_pure.md)
+- [MS - DOS (Geardox)](../library/geardox.md)
 
 
 ## Dreamcast

@@ -135,6 +135,7 @@ See below for a summary of the licenses behind RetroArch and its cores:
 | [GameTank](../library/gametank.md)                                               | [MIT](https://github.com/SundownerSport/gametank-libretro/blob/main/LICENSE)              |                |
 | [Gearboy](../library/gearboy.md)                                                 | [GPLv3](https://github.com/drhelius/Gearboy/blob/master/LICENSE)                          |                |
 | [Gearcoleco](../library/gearcoleco.md)                                           | [GPLv3](https://github.com/drhelius/Gearcoleco/blob/master/LICENSE)                       |                |
+| [Geardox](../library/geardox.md)                                               | [GPLv3](https://github.com/drhelius/Geardox/blob/main/LICENSE)                            |                |
 | [Geargrafx](../library/geargrafx.md)                                           | [GPLv3](https://github.com/drhelius/Geargrafx/blob/master/LICENSE)                       |                |
 | [Gearlynx](../library/gearlynx.md)                                               | [GPLv3](https://github.com/drhelius/Gearlynx/blob/master/LICENSE)                         |                |
 | [Gearsystem](../library/gearsystem.md)                                           | [GPLv3](https://github.com/drhelius/Gearsystem/blob/master/LICENSE)                       |                |
