@@ -168,7 +168,7 @@ The Caprice32 core supports the following device type(s) in the controls menu, b
 | R                        | ![](../image/retropad/retro_r1.png)            | INTRO                        |
 | L2                       | ![](../image/retropad/retro_l2.png)            | F1                           |
 | R2                       | ![](../image/retropad/retro_r2.png)            | F2                           |
-| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see bellow)           |
+| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see below)            |
 | L3                       | ![](../image/retropad/retro_l3.png)            |                              |
 | R3                       | ![](../image/retropad/retro_r3.png)            |                              |
 
@@ -189,7 +189,7 @@ The Caprice32 core supports the following device type(s) in the controls menu, b
 | R                        | ![](../image/retropad/retro_r1.png)            | INTRO                        |
 | L2                       | ![](../image/retropad/retro_l2.png)            | F1                           |
 | R2                       | ![](../image/retropad/retro_r2.png)            | F2                           |
-| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see bellow)           |
+| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see below)            |
 | L3                       | ![](../image/retropad/retro_l3.png)            |                              |
 | R3                       | ![](../image/retropad/retro_r3.png)            |                              |
 
@@ -210,7 +210,7 @@ The Caprice32 core supports the following device type(s) in the controls menu, b
 | R                        | ![](../image/retropad/retro_r1.png)            | L                 |
 | L2                       | ![](../image/retropad/retro_l2.png)            | R                 |
 | R2                       | ![](../image/retropad/retro_r2.png)            | U                 |
-| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see bellow)|
+| Select                   | ![](../image/retropad/retro_select.png)        | COMBO (see below)|
 | L3                       | ![](../image/retropad/retro_l3.png)            |                   |
 | R3                       | ![](../image/retropad/retro_r3.png)            |                   |
 

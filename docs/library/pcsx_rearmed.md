@@ -239,7 +239,7 @@ For memory card functionality and usage, the PCSX ReARMed core will the Libretro
 
 **By default**, the filename of the Memcard slot 1 savedata (if enabled) will be
 `pcsx-card2.mcd`. This basically means that all games in the same folder share
-the same nemory card in slot 1.
+the same memory card in slot 1.
 
 - Loaded content: Breath of Fire III (USA).cue
 

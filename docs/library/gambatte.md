@@ -120,7 +120,7 @@ The Gambatte core saves/loads to/from these directories.
   
       (Source: Feature request in issue [182](https://github.com/libretro/gambatte-libretro/issues/182) was implemented in pull request [204](https://github.com/libretro/gambatte-libretro/pull/204) in October 2021)
     - This is ideal for your initial browsing / exploration of the color palettes.
-    - But also if you spontanously want to change the palette in your currently running game.
+    - But also if you spontaneously want to change the palette in your currently running game.
 
 ### Custom palettes for Game Boy games
 

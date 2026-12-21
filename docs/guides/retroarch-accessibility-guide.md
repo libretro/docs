@@ -169,7 +169,7 @@ Other gaming resources for people who are blind include:
 
 -   [The Audio Games site](https://audiogames.net) has a listing of accessible games and an active forum.
 -   [AppleVis](https://www.applevis.com) has mobile game listings and a gaming forum.
--   [This project](https://github.com/devinprater/accessible-retro-games) is a voluntery listing of accessible retro games playable by the blind.
+-   [This project](https://github.com/devinprater/accessible-retro-games) is a voluntary listing of accessible retro games playable by the blind.
 
 
 ## Getting More Help

@@ -61,7 +61,7 @@ The vitaQuakeIII core has the following option(s) that can be tweaked from the c
 
 - **Overbrights** [vitaquakeiii_overbrights] (Disabled|**Enabled**)
 
-	Increases the range of lighting while comprimising color precision. Requires a restart.
+	Increases the range of lighting while compromising color precision. Requires a restart.
 
 - **Widescreen** [vitaquakeiii_wide] (Vert-|**Hor+**)
 
