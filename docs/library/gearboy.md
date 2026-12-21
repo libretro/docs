@@ -169,7 +169,7 @@ Linked save states contain both machines, both screens, and serial transfers in 
 
 The Gearboy core has the following options that can be tweaked from the core options menu. The default setting is bolded.
 
-Settings marked (restart) take effect after restarting or reloading the content. **Game Link Cable Enable and Barcode Boy Mode require Close Content followed by loading the ROM again; RetroArch's Restart action alone does not apply these two options.**
+For settings marked (restart), choose **Quick Menu > Restart**. For **Game Link Cable Enable**, **Barcode Boy Mode** and **PS/2 Keyboard Mode**, choose **Close Content** and load the ROM again.
 
 - **Game Boy Model (restart)** [gearboy_model] (**Auto**|Game Boy DMG|Game Boy Advance)
 
@@ -228,7 +228,7 @@ Settings marked (restart) take effect after restarting or reloading the content.
 
 	Display the Super Game Boy border around the game screen. Disable this option to show only the 160x144 game screen.
 
-- **DMG Palette** [gearboy_palette] (**Original**|Sharp|B/W|Autumn|Soft|Slime)
+- **DMG Palette** [gearboy_palette] (**Original**|Sharp|B/W|Autumn|Soft|Slime|Frost|Jade|Sunset)
 
 	Select a color palette for Game Boy DMG games.
 
@@ -303,6 +303,10 @@ Settings marked (restart) take effect after restarting or reloading the content.
 - **Analog Invert Y (MBC7)** [gearboy_analog_invert_y] (**Disabled**|Enabled)
 
 	Invert the vertical axis when using analog stick input for MBC7 tilt controls.
+
+- **PS/2 Keyboard Mode (restart)** [gearboy_ps2_keyboard] (**Auto**|Disabled|Enabled)
+
+	*Auto* attaches a PS/2 keyboard for LSDj and ROMs that declare keyboard support in the XT header. *Disabled* disconnects it. *Enabled* forces it on for other ROMs. Game Link Cable and Barcode Boy share the serial port with the keyboard, so only one can be active. Turn on **Game Focus** to type without triggering RetroArch hotkeys.
 
 - **Barcode Boy Mode (restart)** [gearboy_barcode_boy] (**Auto**|Disabled|Enabled)
 

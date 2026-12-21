@@ -1,9 +1,9 @@
 ---
-title: "Geargrafx – NEC PC Engine / SuperGrafx core for RetroArch"
-description: "RetroArch Geargrafx core (NEC PC Engine / SuperGrafx): BIOS files, core options and controls. Geargrafx is an open source, cross-platform PC Engine, TurboGrafx-16, and SuperGrafx emulator written in…"
+title: "Geargrafx – NEC PC Engine / SuperGrafx / CD / LaserActive core for RetroArch"
+description: "BIOS files, disc formats, core options and controls for PC Engine, SuperGrafx, CD-ROM² and LaserActive games with Geargrafx in RetroArch."
 ---
 
-# NEC - PC Engine / SuperGrafx (Geargrafx)
+# NEC - PC Engine / SuperGrafx / CD / LaserActive (Geargrafx)
 
 ## Background
 

@@ -178,6 +178,10 @@ Settings marked (restart) take effect after restarting or reloading the content.
 	- *Disabled* forces the screen to remain in standard horizontal orientation.
 	- *180* rotates the screen upside down.
 
+- **Select Button Rotates Screen** [gearlynx_select_rotation] (**Disabled**|Enabled)
+
+	When enabled, press **Select** to cycle through *Disabled*, *Left*, *180* and *Right*. The D-pad follows the screen. In linked mode, each player rotates their own screen. Changing **Screen Rotation** or reloading the game restores the configured rotation.
+
 - **Console Type** [gearlynx_console_type] (**Auto**|Lynx I|Lynx II)
 
 	Select the Atari Lynx console model to emulate. Reset or reload the content after changing the model.
@@ -262,6 +266,7 @@ Single-player mode uses port 1. In linked mode, each port controls the screen wi
 |--------------------------|---------------------------------------------|
 | B                        | ![](../image/retropad/retro_b.png)          |
 | Pause                    | ![](../image/retropad/retro_start.png)      |
+| Rotate Screen (when enabled) | ![](../image/retropad/retro_select.png) |
 | Up                       | ![](../image/retropad/retro_dpad_up.png)    |
 | Down                     | ![](../image/retropad/retro_dpad_down.png)  |
 | Left                     | ![](../image/retropad/retro_dpad_left.png)  |

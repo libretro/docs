@@ -22,8 +22,8 @@ Geartowns is an open source, cross-platform Fujitsu FM Towns emulator written in
     * Original FM Towns gamepad (2 buttons)
     * FM Towns Marty gamepad (2 buttons and Zoom)
     * 6 button gamepad
-    * FM Towns mouse, also from an analog stick
-- FM Towns keyboard support with an in-core keyboard mapper, kept per game.
+    * FM Towns mouse, also from an analog stick or the D-pad
+- FM Towns keyboard support with a virtual keyboard and per-game or global key mappings.
 - Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Geartowns core has been authored by:
@@ -201,6 +201,8 @@ When content is opened again, the disk RetroArch remembers is used for CD-ROM en
 
 Load an `m3u` playlist to add several CD-ROM or floppy images to the disk control list. Playlists can mix CD-ROM and floppy images; when they do, the first image of the other media type is also inserted at startup. Hard disk lines attach the disk to a SCSI ID instead; hard disks aren't in the disk control list and can't be swapped. Enable **Floppy MultiDrive** to also insert the floppy disk that follows the boot floppy into drive 2, wrapping to the start of the list.
 
+A playlist line can name a folder by its absolute path or a path relative to the playlist. For example, add `Transfer|My files` after the boot disc to make the `Transfer` folder available as **My files** in **Disc Control**. The frontend must support directory access. The folder becomes a read-only data CD with 8.3 file names and no boot sector or audio tracks. Eject and reinsert it after changing the files.
+
 Custom labels for the disk control list can be set with `DISK_FILE|DISK_LABEL`. On a `zip` with several floppy images, each entry shows the label followed by the image name. A blank label (`DISK_FILE|`) shows only the disk index. A `#SAVEDISK:DiskName` line adds a formatted blank 2HD save disk; `DiskName` is optional and is stored as the D77 disk name, not as a volume label on the disk. Save disks are created in the frontend's save directory as `[M3U_FILE_NAME].save[N].d77` and labelled `Save Disk N`, counting from 0.
 
 `Game.m3u`
@@ -293,7 +295,8 @@ The subfolders and MAME zips directly inside `geartowns` are searched too, and t
 | `<image name>.save.<extension>`   | Hard disk working copy   |
 | `<content name>.icm`              | Per game IC memory card  |
 | `geartowns.icm`                   | Shared IC memory card    |
-| `<content name>.keys`             | Keyboard mapper changes  |
+| `<content name>.keys`             | Key mappings for this game |
+| `geartowns.keys`                  | Key mappings for all games |
 
 **Frontend's State directory**
 
@@ -360,6 +363,18 @@ Settings marked (restart) take effect after reloading the content.
 
 	Volume of Geartowns's own General MIDI synth, as a percentage. An external MIDI port keeps its own volume.
 
+- **Virtual Keyboard Button** [geartowns_virtual_keyboard] (**L3**|R3|Off)
+
+	Choose the button on port 1 that shows or hides the [virtual keyboard](https://github.com/drhelius/Geartowns/wiki/Libretro-Core#virtual-keyboard). *Off* disables the gamepad shortcut. With **Game Focus** on, you can also press **Ctrl+F4** (**Cmd+F4** on Apple devices).
+
+- **Virtual Keyboard Position** [geartowns_virtual_keyboard_position] (**Bottom**|Top)
+
+	Choose which edge of the screen the keyboard covers. Press the right shoulder button to move it while playing.
+
+- **Virtual Keyboard Opacity** [geartowns_virtual_keyboard_opacity] (50%|65%|**85%**|100%)
+
+	Lower values show more of the game behind the keyboard. Key labels stay opaque.
+
 - **Allow Opposing Directions** [geartowns_up_down_allowed] (**Disabled**|Enabled)
 
 	Enable this option to press, quickly alternate, or hold both left and right, or up and down, at the same time.
@@ -372,13 +387,13 @@ Settings marked (restart) take effect after reloading the content.
 
 	Adjust FM Towns mouse sensitivity. Higher values move the cursor faster.
 
-- **Analog Stick Mouse** [geartowns_analog_mouse] (**Disabled**|Left stick|Right stick)
+- **Gamepad Mouse** [geartowns_analog_mouse] (**Disabled**|Left stick|Right stick|D-Pad)
 
-	Move the FM Towns mouse with an analog stick of the first controller. L2 and R2 are the mouse buttons. Needs a mouse port, port 2 by default.
+	Move the FM Towns mouse with a stick or the D-pad on controller 1. *D-Pad* takes over the directional buttons. Set a port to *Mouse* (port 2 by default).
 
-- **Analog Mouse Speed** [geartowns_analog_mouse_speed] (**5**|1-10)
+- **Gamepad Mouse Speed** [geartowns_analog_mouse_speed] (**5**|1-10)
 
-	Adjust how fast the analog stick moves the FM Towns mouse. Shown when **Analog Stick Mouse** is enabled.
+	Adjust how fast the stick or D-pad moves the mouse. Shown when **Gamepad Mouse** is enabled.
 
 - **Keyboard Layout** [geartowns_keyboard_layout] (**Host (US)**|Japanese positions)
 
@@ -513,11 +528,11 @@ The mouse is in port 2 by default. Set port 1 to *Mouse* to move it there; port 
 | Left button       | Left button    |
 | Right button      | Right button   |
 
-Without a mouse, enable **Analog Stick Mouse** to move the FM Towns mouse with an analog stick of the first controller.
+Enable **Gamepad Mouse** to control the mouse with the first controller.
 
 | RetroPad Inputs                              | FM Towns Mouse |
 |----------------------------------------------|----------------|
-| Left or right analog stick                   | Movement       |
+| Left stick, right stick or D-pad             | Movement       |
 | ![](../image/retropad/retro_l2.png)          | Left button    |
 | ![](../image/retropad/retro_r2.png)          | Right button   |
 
@@ -565,7 +580,7 @@ The FM Towns HALF/FULL, PF16-PF20, keypad 000 and dictionary keys have no host k
 
 Press Ctrl+F1 (Cmd+F1 on macOS) to stop the machine and show its keyboard. Click an FM Towns key with the mouse or a touch screen, then press the host key that should drive it; click the **x** on a host key to remove it. Press the same keys again, or click **Close**, to go back to the game. Ctrl+F2 (Cmd+F2 on macOS) turns the game's changes off and on. RetroArch keeps F1 and F2 for itself outside *Game Focus* mode.
 
-The changes are kept per game in a `<content name>.keys` file in the save directory, which can be edited by hand. The [Geartowns README](https://github.com/drhelius/Geartowns#key-files) lists its key names.
+Choose **This Game** to save mappings in `<content name>.keys` or **All Games** to save them in `geartowns.keys`. Both files are in the save directory. The [Geartowns wiki](https://github.com/drhelius/Geartowns/wiki/Keyboard-Mapper#key-files) lists the key names for manual editing.
 
 ## External Links
 
