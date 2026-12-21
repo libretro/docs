@@ -105,6 +105,7 @@
 | [GameTank](../library/gametank.md) | Clydeware GameTank     |                    |
 | [Gearboy](../library/gearboy.md) | Game Boy/Color         | A port of the Gearboy Game Boy emulator to libretro |
 | [Gearcoleco](../library/gearcoleco.md) | Coleco ColecoVision    | A port of the Gearcoleco ColecoVision and ADAM emulator to libretro |
+| [Geardox](../library/geardox.md) | DOS                    | Emulates 386, 486 and Pentium PCs. Loads DOS games from folders, ZIPs and disk images with SeaBIOS and FreeDOS built in. |
 | [Geargrafx](../library/geargrafx.md) | NEC PC Engine/SuperGrafx    | Libretro version of the very accurate Geargrafx emulator |
 | [Gearlynx](../library/gearlynx.md) | Atari Lynx             | A port of the highly accurate Gearlynx Atari Lynx emulator to libretro |
 | [Gearsystem](../library/gearsystem.md) | Sega MS/GG/SG-1000     | A port of the highly accurate Sega 8-bit console emulator Gearsystem to libretro |

@@ -53,6 +53,7 @@ Arcade                        | SAME_CDI           | [BIOS information](same_cdi
 BBK electronic dictionary     | GAM4980            | [BIOS information](gam4980.md#bios)
 CD-i                          | zcdi               | [BIOS information](zcdi.md#bios)
 ColecoVision                  | Gearcoleco         | [BIOS information](gearcoleco.md#bios)
+DOS                           | Geardox            | [Built-in BIOS and optional files](geardox.md#bios)
 Dreamcast                     | Flycast            | [BIOS information](flycast.md#bios)
 DS                            | DeSmuME            | [BIOS information](desmume.md#bios)
 DS                            | melonDS DS         | [BIOS information](melonds_ds.md#bios)
