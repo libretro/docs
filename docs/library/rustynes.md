@@ -19,7 +19,9 @@ The RustyNES core has been authored by
 
 The RustyNES core is licensed under
 
-- GPL-3.0-or-later
+- GPL-3.0-only
+
+Since v3.8.0 the core as a whole is GPL-3.0-only, because it includes mappers ported from a GPL-3.0-only emulator; the NOTICE names them.
 
 The core also contains third-party code under the MIT and ISC licences. The licence text and the third-party notices are embedded in the core library itself (the `rustynes_license_text` and `rustynes_notice_text` symbols), and are published in the RustyNES repository as [LICENSE](https://github.com/doublegate/RustyNES/blob/main/LICENSE) and [NOTICE](https://github.com/doublegate/RustyNES/blob/main/NOTICE).
 
