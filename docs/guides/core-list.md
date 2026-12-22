@@ -125,6 +125,7 @@
 | Ishiiruka                 | Nintendo GameCube/Wii  |                    |
 | [JAXE](../library/jaxe.md) | CHIP-8/S-CHIP/XO-CHIP  | JAXE is a fully-featured, cross platform XO-CHIP/S-CHIP/CHIP-8 emulator written in C |
 | [JollyCV](../library/jollycv.md) | ColecoVision/CreatiVision/My Vision      | JollyCV is a multi-emulator supporting ColecoVision (including Super Game Module support), CreatiVision, and My Vision |
+| [JraEmu](../library/jraemu.md) | MediaTek apple/JRA     | An emulator for MediaTek apple/JRA feature-phone applications (.jra packages) |
 | [Jump 'n Bump](../library/jumpnbump.md) | Game engine            | A reimplementation of the engine of Jump 'n Bump, a open-source MS-DOS multiplayer video game by Brainchild Design |
 | [Kronos](../library/kronos.md) | Sega Saturn/ST-V       | A port of the Kronos, which is itself a fork of Yabause emulator |
 | [linuxloader](../library/linuxloader.md) | Sega Lindbergh | A libretro core for Sega Lindbergh games, built on Linux Loader |
@@ -162,6 +163,7 @@
 | [Mupen64Plus-Next GLES2](https://docs.libretro.com/library/mupen64plus/)    | Nintendo 64            | An up-to-date port of the Mupen64Plus N64 emulator, ported to libretro |
 | [Mupen64Plus-Next GLES3](https://docs.libretro.com/library/mupen64plus/)    | Nintendo 64            | An up-to-date port of the Mupen64Plus N64 emulator, ported to libretro |
 | [My386](../library/my386.md) | PC/AT (80386) | A self-contained 386SX/DX PC/AT emulator with built-in firmware and SvarDOS. |
+| [nano_j2me](../library/nano_j2me.md) | J2ME | A native C99 J2ME runtime with M3G 3D, MIDI/MP3/AMR/MPEG-4 media and manual save states |
 | [n64emu](../library/n64emu.md) | Nintendo 64 | An cycle-based Nintendo 64 emulator focusing on game/homebrew emulation accuracy. |
 | [Native32Emu](../library/native32emu.md) | Sunplus Native32 | An emulator for the Sunplus Native32 game format used by DVD player and TV chipsets |
 | [CoolbarEmu](../library/coolbaremu.md) | Coolbar/CBE | An emulator for Coolbar/CBE applications on feature phones |

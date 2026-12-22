@@ -20,7 +20,7 @@ Additional references:
   [`docs/cd-boot-matrix.md`](https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/cd-boot-matrix.md)
   in the core repository.
 - The core's project site, with evidence-linked feature and test
-  documentation: [jaguar.provenance-emu.com](https://jaguar.provenance-emu.com)
+  documentation: [virtualjaguar.org](https://virtualjaguar.org)
   (not a complete per-title support matrix).
 
 Known classes of content that do **not** work:

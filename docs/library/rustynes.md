@@ -21,6 +21,8 @@ The RustyNES core is licensed under
 
 - GPL-3.0-or-later
 
+The core also contains third-party code under the MIT and ISC licences. The licence text and the third-party notices are embedded in the core library itself (the `rustynes_license_text` and `rustynes_notice_text` symbols), and are published in the RustyNES repository as [LICENSE](https://github.com/doublegate/RustyNES/blob/main/LICENSE) and [NOTICE](https://github.com/doublegate/RustyNES/blob/main/NOTICE).
+
 A summary of the licenses behind RetroArch and its cores can be found [here](../development/licenses.md).
 
 ## Extensions
@@ -77,13 +79,20 @@ The RustyNES core's directory name is 'RustyNES'.
 ### BIOS
 
 No BIOS file is required for cartridge (.nes) content. Famicom Disk System
-(.fds) content requires the following firmware file in the frontend's system
-directory to boot (the core itself will still load without it, since it's
-marked optional at the frontend level, but no FDS game will run):
+(.fds) content requires `disksys.rom` in the frontend's system directory to
+boot (the core itself will still load without it, since it's marked optional at
+the frontend level, but no FDS game will run).
 
-| Filename    | Description                                                    | md5sum                          |
-|:-----------:|:----------------------------------------------------------------:|:--------------------------------:|
-| disksys.rom | Family Computer Disk System BIOS - required to boot .fds content | ca30b50f880eb660a320674ed365ef7a |
+The EPSM expansion-audio module's drums play from the sound chip's own sample
+ROM, which is optional: without it, an EPSM game runs with all its other sound
+and silent drums. The core also accepts the same data under the name
+`ymf288_adpcm_rom.bin`. For netplay, every player needs the same EPSM ROM, or
+none.
+
+| Filename             | Description                                                      | md5sum                           |
+|:--------------------:|:----------------------------------------------------------------:|:--------------------------------:|
+| disksys.rom          | Family Computer Disk System BIOS - required to boot .fds content | ca30b50f880eb660a320674ed365ef7a |
+| ym2608_adpcm_rom.bin | EPSM rhythm samples - optional                                   | 8740932cda05e518a9955f1d08d6786f |
 
 ## Joypad
 

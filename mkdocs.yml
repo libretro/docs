@@ -225,6 +225,7 @@ nav:
       - 'Mobile Emulation':
         - 'Mobile - J2ME (FreeJ2ME)': 'library/freej2me.md'
         - 'Mobile - J2ME (FreeJ2ME-Plus)': 'library/freej2me_plus.md'
+        - 'Mobile - J2ME (nano_j2me)': 'library/nano_j2me.md'
         - 'Mobile - J2ME (SquirrelJME)': 'library/squirreljme.md'
       - 'Nintendo Emulation':
         - 'Nintendo - 3DS (Citra 2018)': 'library/citra2018.md'
@@ -378,6 +379,8 @@ nav:
         - 'MRP (MrpEmu)': 'library/mrpemu.md'
       - 'ZMAEE Emulation':
         - 'ZMAEE (ZmaeeEmu)': 'library/zmaeeemu.md'
+      - 'JRA Emulation':
+        - 'JRA (JraEmu)': 'library/jraemu.md'
       - 'Texas Instruments Emulation':
         - 'Texas Instruments - TI-83 (Numero)': 'library/numero.md'
       - 'Thomson Emulation':
