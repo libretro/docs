@@ -42,6 +42,8 @@ Content that can be loaded by the Virtual Jaguar core have the following file ex
 - .cdi (Jaguar CD)
 - .chd (Jaguar CD; made with a recent `chdman`, see [jagcd-chd.md](https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/jagcd-chd.md))
 
+For a CUE/BIN dump, load the `.cue` file in RetroArch. Keep the track files at the paths named in the cue sheet. See the [Jaguar CD setup guide](https://virtualjaguar.org/jaguar-cd.html) for disc formats and troubleshooting.
+
 !!! attention
 	Bare `.iso` images are refused at load time. A 2048-byte-sector ISO cannot represent a Jaguar CD's multi-session layout (session 1 audio warning track, session 2 data recorded as byte-swapped 2352-byte audio-type sectors, track lead-in offsets), so no retail disc can boot from one. Use CUE/BIN, CDI or CHD instead.
 
@@ -50,8 +52,6 @@ Content that can be loaded by the Virtual Jaguar core have the following file ex
 RetroArch database(s) that are associated with the Virtual Jaguar core:
 
 - [Atari - Jaguar](https://github.com/libretro/libretro-database/blob/master/rdb/Atari%20-%20Jaguar.rdb)
-
-For a CUE/BIN dump, load the `.cue` file in RetroArch. Keep the track files at the paths named in the cue sheet. See the [Jaguar CD setup guide](https://virtualjaguar.org/jaguar-cd.html) for disc formats and troubleshooting.
 
 ## BIOS
 
