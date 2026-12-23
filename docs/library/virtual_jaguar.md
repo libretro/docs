@@ -51,6 +51,8 @@ RetroArch database(s) that are associated with the Virtual Jaguar core:
 
 - [Atari - Jaguar](https://github.com/libretro/libretro-database/blob/master/rdb/Atari%20-%20Jaguar.rdb)
 
+For a CUE/BIN dump, load the `.cue` file in RetroArch. Keep the track files at the paths named in the cue sheet. See the [Jaguar CD setup guide](https://virtualjaguar.org/jaguar-cd.html) for disc formats and troubleshooting.
+
 ## BIOS
 
 **No BIOS files are required.** The Jaguar console boot ROM and both Jaguar CD BIOS images are compiled into the core.
@@ -586,6 +588,8 @@ The Virtual Jaguar core supports the following device type(s) in the controls me
 
 ## Compatibility
 
+Check the [compatibility list](https://virtualjaguar.org/compatibility.html) for individual cartridge and CD titles.
+
 The full commercial cartridge library and every Jaguar CD title boot and run. Per-game issues are tracked on the core's [issue tracker](https://github.com/libretro/virtualjaguar-libretro/issues) rather than duplicated here, so that a single list stays current — please file a report there if a game misbehaves.
 
 Jaguar CD discs boot in both HLE and real-BIOS mode; the per-title boot matrix lives in the core repository as [`docs/cd-boot-matrix.md`](https://github.com/libretro/virtualjaguar-libretro/blob/master/docs/cd-boot-matrix.md).
@@ -594,6 +598,7 @@ Audio CDs (as CUE/BIN images) play through the Jaguar CD's Virtual Light Machine
 
 ## External Links
 
+- [Installing the core and loading games in RetroArch](https://virtualjaguar.org/retroarch.html)
 - [Virtual Jaguar website](https://virtualjaguar.org)
 - [Virtual Jaguar standalone desktop app](https://virtualjaguar.org/app.html)
 - [Libretro Virtual Jaguar Github Repository](https://github.com/libretro/virtualjaguar-libretro)
