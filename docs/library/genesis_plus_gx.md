@@ -301,7 +301,7 @@ When running Sega CD content, specifies whether to share a single save file betw
 When running Sega CD content, specifies whether to share a single backup [ram cart](https://segaretro.org/CD_BackUp_RAM_Cart) for all games (Per-Cart) or to create a separate backup ram cart for each game (Per-Game).
 
 * **Per-Cart [per cart]** - All games share a single backup RAM cart.
-* Per-Game [per game] - Creates a separate backrup RAM cart for each game.
+* Per-Game [per game] - Creates a separate backup RAM cart for each game.
 
 **CD add-on (MD mode) (Requires Restart)** [genesis_plus_gx_add_on]
 

@@ -130,7 +130,7 @@ The Neko Project II Kai core saves/loads to/from these directories.
 
 NP2 menu can FDD/HDD swap.
 
-Mouse is cuptured (hidden/show toggle) by F11 key.
+Mouse is captured (hidden/show toggle) by F11 key.
 
 NP2 menu is opened when F12 key
 

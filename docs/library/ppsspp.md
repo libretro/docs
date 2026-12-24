@@ -284,7 +284,7 @@ Settings with (Restart) means that core has to be closed for the new setting to 
 
 - **Software Skinning**
 
-- **Hardware Tesselation**
+- **Hardware Tessellation**
 
 - **Texture Upscale Type** [ppsspp_texture_scaling_type] (**xbrz**|hybrid|bicubic|hybrid_bicubic)
 

@@ -474,7 +474,7 @@ The default setting for each option will be highlighted in bold. Settings with (
 
 	Vulkan Only
 
-	Improves the quality of FMV playblack by smoothing the chroma channel when converting YcBcR to RGB. This reduces macroblocking artefacts (squares/jagged edges) as shown below:
+	Improves the quality of FMV playback by smoothing the chroma channel when converting YcBcR to RGB. This reduces macroblocking artefacts (squares/jagged edges) as shown below:
 
 	??? note "*MDEC YUV Chroma Filter On/Off Comparison*"
 	    ![](../image/core/beetle_psx_hw/mdec-yuv-filter.png)

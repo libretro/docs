@@ -187,7 +187,7 @@ Some people love curvature, and some people hate it. Some people love scanlines,
 
 That said, if you spend some time tweaking the settings, you're bound to get a picture you like. Once you've made up your mind, you can save the settings to a user-settings.h file and disable shader parameters and other slow options to get the kind of performance you want.
 
-### Why didn't you include a shader preset with NTSC support? Why didnt' you include more canned presets with different options? Why can't I select from one of several user settings files without manual file renaming?
+### Why didn't you include a shader preset with NTSC support? Why didn't you include more canned presets with different options? Why can't I select from one of several user settings files without manual file renaming?
 
 I do plan on adding a version that uses the NTSC shader for the first two passes, but it will take a bit of work, because there are several NTSC shader versions as it is. It's easy enough to combine the HALATION_BLUR passes into a one-pass blur from blurs/blur9x9fast.cg, but I'm not sure yet just how much modification the NTSC shader passes themselves might need for best results.
 
