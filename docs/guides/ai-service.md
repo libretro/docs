@@ -46,7 +46,7 @@ The `AI Service Auto-Polling Delay` option in the AI Service settings control ho
 
 [RetroArch-AI-with-IoTEdge](https://github.com/toolboc/RetroArch-AI-with-IoTEdge) uses IoTEdge and Azure Cognitive Services Containers (requires microsoft Azure account) to translate RetroArch screenshots and display them on a Lakka device. 
 
-[SnapApp Translate](https://github.com/founden-bot/snapapp-translate-windows) is a Windows app with an AI service for `Image Mode` and `Text Mode` that reads and translates on the PC itself (23 source languages), with no API key and no internet connection once a language is downloaded. It listens on `http://localhost:4404`, and on `http://localhost:4404/live` for the automatic mode. Proprietary: the first 15 translations are free, after that it is paid.
+[SnapApp Translate](https://github.com/founden-bot/snapapp-translate-windows) is a Windows app with an AI service for `Image Mode` and `Narrator Mode` that reads and translates on the PC itself (23 source languages), with no API key and no internet connection once a language is downloaded. It listens on `http://localhost:4404`, and on `http://localhost:4404/live` for the automatic mode. Proprietary: the first 15 translations are free, after that it is paid.
 
 ## Supported Cores
 
