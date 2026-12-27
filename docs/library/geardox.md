@@ -9,7 +9,7 @@ description: "RetroArch Geardox core (DOS): supported files, core options and co
 
 Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 
-- 386, 486 and Pentium emulation with configurable CPU speed, RAM and FPU.
+- 386, 486, Pentium, Pentium MMX and Pentium II emulation with configurable CPU speed, RAM and FPU.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
 - CGA, EGA, VGA, Cirrus Logic SVGA and 3dfx Voodoo Graphics support.
@@ -290,11 +290,11 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 ### System
 
-- **Model (Close and Reopen)** [geardox_model] (386SX-20|386DX-33|486DX-33|486SX-33|**486DX2-66**|486DX4-100|Pentium 75|Pentium 90|Pentium 100|Pentium 133|Pentium 166|Pentium 200)
+- **Model (Close and Reopen)** [geardox_model] (386SX-20|386DX-33|486DX-33|486SX-33|**486DX2-66**|486DX4-100|Pentium 75|Pentium 90|Pentium 100|Pentium 133|Pentium 166|Pentium 200|Pentium MMX 166|Pentium MMX 200|Pentium MMX 233|Pentium II 233|Pentium II 266|Pentium II 300)
 
 	Choose the PC to emulate. Try a 386 or turn off **Turbo** if a game runs too fast.
 
-- **CPU Speed (Close and Reopen)** [geardox_cpu_clock] (**Model Default**|16 MHz|20 MHz|25 MHz|33 MHz|40 MHz|50 MHz|60 MHz|66 MHz|75 MHz|90 MHz|100 MHz|120 MHz|133 MHz|166 MHz|200 MHz)
+- **CPU Speed (Close and Reopen)** [geardox_cpu_clock] (**Model Default**|16 MHz|20 MHz|25 MHz|33 MHz|40 MHz|50 MHz|60 MHz|66 MHz|75 MHz|90 MHz|100 MHz|120 MHz|133 MHz|166 MHz|200 MHz|233 MHz|266 MHz|300 MHz)
 
 	*Model Default* uses the model's original CPU clock. Changing the clock leaves the timing of the other devices unchanged.
 
@@ -321,6 +321,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 - **3dfx Voodoo Graphics (Close and Reopen)** [geardox_voodoo] (**Off**|On)
 
 	Add a 4 MB 3dfx Voodoo Graphics card to a Pentium PC. Some games also need [GLIDE2X.OVL](#directories).
+
+- **CPU Prefetch Queue (Close and Reopen)** [geardox_prefetch] (**Off**|On)
+
+	Run the instructions a game has just overwritten from the CPU's prefetch queue, as real 386s and 486s do. A few old games need it, usually for their copy protection. *Off* is faster. The Pentium models do not use it.
 
 - **Mouse (Close and Reopen)** [geardox_mouse] (None|**PS/2**|Serial (COM1))
 
