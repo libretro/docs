@@ -13,7 +13,7 @@ Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
 - CGA, EGA, VGA, Cirrus Logic SVGA and 3dfx Voodoo Graphics support.
-- PC speaker, AdLib, Sound Blaster, Gravis UltraSound and MPU-401 with built-in MT-32 and General MIDI synthesizers.
+- PC speaker, AdLib, Sound Blaster, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
 - Network and serial links through RetroArch netplay.
@@ -218,6 +218,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	Adjust the Gravis UltraSound.
 
+- **Disney Sound Source Volume** [geardox_dss_volume] (**100**|0-200)
+
+	Adjust the Disney Sound Source.
+
 - **Built-in MT-32 Volume** [geardox_mt32_volume] (**100**|0-200)
 
 	Adjust the built-in MT-32 or CM-32L synthesizer.
@@ -369,6 +373,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 - **Gravis UltraSound (Close and Reopen)** [geardox_gus] (**Off**|On)
 
 	Add a Gravis UltraSound at port `240` alongside the main sound card. Games that use its instrument patches need the [UltraSound software](#directories).
+
+- **Disney Sound Source (Close and Reopen)** [geardox_dss] (**Off**|On)
+
+	Add a [Disney Sound Source](https://github.com/drhelius/Geardox/wiki/Audio-and-MIDI#disney-sound-source) on the parallel port, next to the main sound card, for games that play their digital sound through it.
 
 - **Serial Link (Next Netplay Session)** [geardox_serial_link] (**None**|Null Modem|Modem)
 
