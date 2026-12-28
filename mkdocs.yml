@@ -174,7 +174,7 @@ nav:
       - 'Clydeware Emulation':
         - 'Clydeware - GameTank (GameTank)': 'library/gametank.md'
       - 'ColecoVision Emulation':
-        - 'ColecoVision (Gearcoleco)': 'library/gearcoleco.md'
+        - 'ColecoVision / ADAM (Gearcoleco)': 'library/gearcoleco.md'
         - 'ColecoVision/CreatiVision/My Vision (JollyCV)': 'library/jollycv.md'
         - 'MSX/SVI/ColecoVision/SG-1000 (blueMSX)': 'library/bluemsx.md'
       - 'Commodore Emulation':
@@ -253,7 +253,7 @@ nav:
         - 'Nintendo - Game Boy / Color (Gambatte)': 'library/gambatte.md'
         - 'Nintendo - Game Boy / Color (SameBoy)': 'library/sameboy.md'
         - 'Nintendo - Game Boy / Game Boy Color (TGB Dual)': 'library/tgb_dual.md'
-        - 'Nintendo - Game Boy / Color (Gearboy)': 'library/gearboy.md'
+        - 'Nintendo - Game Boy / Color / Super Game Boy (Gearboy)': 'library/gearboy.md'
         - 'Nintendo - Game Boy Advance (Beetle GBA)': 'library/beetle_gba.md'
         - 'Nintendo - Game Boy Advance (gpSP)': 'library/gpsp.md'
         - 'Nintendo - Game Boy Advance (Meteor)': 'library/meteor.md'

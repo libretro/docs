@@ -1,6 +1,6 @@
 ---
 title: "Geardox – DOS core for RetroArch"
-description: "RetroArch Geardox core (DOS): supported files, core options and controls. Geardox is an open source, cross-platform MS-DOS PC emulator written in C++."
+description: "Run DOS games in RetroArch with Geardox. Load folders, archives and disk images, choose PC hardware and configure gamepads, keyboard and mouse."
 ---
 
 # DOS (Geardox)
@@ -17,7 +17,7 @@ Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
 - Network and serial links through RetroArch netplay.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 See the [Geardox wiki](https://github.com/drhelius/Geardox/wiki) for the full [libretro core guide](https://github.com/drhelius/Geardox/wiki/Libretro-Core).
 
@@ -35,7 +35,7 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 Geardox includes SeaBIOS, SeaVGABIOS and FreeDOS. No external BIOS or DOS files are required.
 
-Optional MS-DOS setup disks, drivers and MIDI files go in the frontend's [system directory](#directories).
+Optional MS-DOS setup disks, drivers, the AWE32 ROM and MIDI files go in the frontend's [system directory](#directories).
 
 ## Extensions
 
@@ -101,7 +101,7 @@ Use **Quick Menu > Disc Control** to eject a CD or floppy, change **Current Disc
 
 ## Save states
 
-Use the same machine configuration when loading a state. The CPU speed may differ. States omit disk contents, and loading a state leaves floppy writes in place. See [Save states](https://github.com/drhelius/Geardox/wiki/Libretro-Core#save-states) for hard disk changes and compatibility.
+Use the same machine configuration when loading a state, including **Main RAM**, **3dfx Voodoo** and **Sound Card**. The CPU speed may differ. States omit disk contents, and loading a state leaves floppy writes in place. See [Save states](https://github.com/drhelius/Geardox/wiki/Libretro-Core#save-states) for hard disk changes and compatibility.
 
 !!! attention
     For run-ahead, use **Single Instance Mode** or **Preemptive Frames Mode**. A second instance can write to the same disks and damage game files.
@@ -162,7 +162,7 @@ Use **Close Content** to finish writing changes. See [Files](https://github.com/
 
 ## Core options
 
-The Geardox core has the following options under **Quick Menu > Core Options**. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
 | Option label | When the change takes effect |
 | --- | --- |
@@ -382,7 +382,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **Disney Sound Source (Close and Reopen)** [geardox_dss] (**Off**|On)
 
-	Add a [Disney Sound Source](https://github.com/drhelius/Geardox/wiki/Audio-and-MIDI#disney-sound-source) on the parallel port, next to the main sound card, for games that play their digital sound through it.
+	Connect a [Disney Sound Source](https://github.com/drhelius/Geardox/wiki/Audio-and-MIDI#disney-sound-source) to the parallel port. It can play digital audio alongside the main sound card.
 
 - **Serial Link (Next Netplay Session)** [geardox_serial_link] (**None**|Null Modem|Modem)
 
@@ -450,7 +450,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **3dfx Voodoo Render Thread** [geardox_voodoo_thread] (**On**|Off)
 
-	Render Voodoo graphics on separate CPU threads. Disable this to render on the main thread. Available on supported builds.
+	Render Voodoo graphics on separate CPU threads. Voodoo2 SLI uses one thread per card. *Off* renders on the main thread. Available on supported builds.
 
 ## Joypad
 
@@ -474,5 +474,5 @@ By default, press **L3** on port 1 or **Ctrl+F4** to toggle the [virtual keyboar
 
 - [Geardox repository](https://github.com/drhelius/Geardox)
 - [Geardox wiki](https://github.com/drhelius/Geardox/wiki)
-- [Geardox libretro core info file](https://github.com/drhelius/Geardox/blob/main/platforms/libretro/geardox_libretro.info)
+- [Geardox libretro core info file](https://github.com/libretro/libretro-super/blob/master/dist/info/geardox_libretro.info)
 - [Report an issue](https://github.com/drhelius/Geardox/issues)

@@ -105,13 +105,13 @@
 | [Gambatte](../library/gambatte.md) | Game Boy/Color         | A port of the Gambatte Game Boy emulator to libretro |
 | [Game Music Emu](../library/game_music_emu.md) | Music player           | A port of Game Music Emu which allows playback of a wide variety of video game music formats |
 | [GameTank](../library/gametank.md) | Clydeware GameTank     |                    |
-| [Gearboy](../library/gearboy.md) | Game Boy/Color         | A port of the Gearboy Game Boy emulator to libretro |
-| [Gearcoleco](../library/gearcoleco.md) | Coleco ColecoVision    | A port of the Gearcoleco ColecoVision and ADAM emulator to libretro |
-| [Geardox](../library/geardox.md) | DOS                    | Emulates 386, 486 and Pentium PCs. Loads DOS games from folders, ZIPs and disk images with SeaBIOS and FreeDOS built in. |
-| [Geargrafx](../library/geargrafx.md) | NEC PC Engine/SuperGrafx/CD/LaserActive | Libretro version of the very accurate Geargrafx emulator |
-| [Gearlynx](../library/gearlynx.md) | Atari Lynx             | A port of the highly accurate Gearlynx Atari Lynx emulator to libretro |
-| [Gearsystem](../library/gearsystem.md) | Sega MS/GG/SG-1000     | A port of the highly accurate Sega 8-bit console emulator Gearsystem to libretro |
-| [Geartowns](../library/geartowns.md) | Fujitsu FM Towns       | A port of the Geartowns Fujitsu FM Towns emulator to libretro |
+| [Gearboy](../library/gearboy.md) | Game Boy/Color/Super Game Boy | Supports Super Game Boy borders, two-player link play, Barcode Boy and PS/2 keyboards. |
+| [Gearcoleco](../library/gearcoleco.md) | ColecoVision/ADAM | Loads cartridges, disks and data packs. Includes an ADAM keyboard mapper. |
+| [Geardox](../library/geardox.md) | DOS | Emulates PCs from the 386 through the Pentium II. Loads DOS games from folders, ZIPs and disk images with SeaBIOS and FreeDOS built in. |
+| [Geargrafx](../library/geargrafx.md) | NEC PC Engine/SuperGrafx/CD/LaserActive | Plays HuCard, CD-ROM² and LaserActive games, with support for up to five controllers. |
+| [Gearlynx](../library/gearlynx.md) | Atari Lynx | Supports screen rotation, SD cartridges and two to four linked Lynx systems. |
+| [Gearsystem](../library/gearsystem.md) | Sega MS/GG/SG-1000 | Supports Game Gear link play, SegaScope 3-D Glasses and Othello Multivision games. |
+| [Geartowns](../library/geartowns.md) | Fujitsu FM Towns/Marty | Supports CD-ROMs, floppies, SCSI hard disks, IC memory cards, MIDI and a virtual keyboard. |
 | [Genesis Plus GX](../library/genesis_plus_gx.md)   | Sega MS/GG/MD/CD       | A port of the Genesis Plus GX emulator to libretro |
 | [Geolith](../library/geolith.md)                   | SNK Neo Geo AES/MVS    | Highly accurate emulator for the Neo Geo AES and MVS Cartridge Systems |
 | [gpSP](../library/gpsp.md) | Game Boy Advance       | A port of the lightweight gpSP Game Boy Advance emulator to libretro |

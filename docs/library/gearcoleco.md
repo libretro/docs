@@ -1,9 +1,9 @@
 ---
-title: "GearColeco – Coleco ColecoVision / ADAM core for RetroArch"
-description: "RetroArch GearColeco core (Coleco ColecoVision / ADAM): BIOS files and core options. Gearcoleco is an open source, cross-platform ColecoVision and Coleco ADAM emulator written in C++."
+title: "Gearcoleco – Coleco ColecoVision / ADAM core for RetroArch"
+description: "Set up ColecoVision and ADAM in RetroArch. Find the required BIOS files, load disks and data packs, save changes and map the ADAM keyboard."
 ---
 
-# Coleco - ColecoVision / ADAM (GearColeco)
+# Coleco - ColecoVision / ADAM (Gearcoleco)
 
 ## Background
 
@@ -14,7 +14,7 @@ Gearcoleco is an open source, cross-platform ColecoVision and Coleco ADAM emulat
 - Support for ColecoVision Super Game Module (SGM), MegaCart, Activision and OCM cartridges.
 - Coleco ADAM computer and cartridge modes, keyboard, Digital Data Pack and floppy disk support.
 - Support for Super Action Controller (SAC), Wheel Controller and Roller Controller.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Gearcoleco core has been authored by:
 
@@ -28,18 +28,13 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 ## BIOS
 
-Gearcoleco requires a BIOS file to work.
-
-Required or optional firmware files go in the frontend's system directory.
-
-!!! attention
-    Gearcoleco requires a ColecoVision BIOS. Place the following file in RetroArch's system directory.
+Place the OS-7 BIOS in RetroArch's system directory or its `gearcoleco` subdirectory. Both ColecoVision and ADAM require this file.
 
 | Filename | Description | Size | MD5 | CRC32 |
 |:--------:|:-----------:|:----:|:---:|:-----:|
 | colecovision.rom | ColecoVision OS-7 BIOS - Required | 8192 bytes | 2c66f5911e5b42b8ebe113403548eee7 | 3aa93ef3 |
 
-The core also accepts `coleco.rom` or `os7.u2` for this same ColecoVision/ADAM OS-7 BIOS. Firmware can be placed in the system directory or its `gearcoleco` subdirectory.
+Gearcoleco also accepts `coleco.rom` or `os7.u2` for OS-7.
 
 ADAM mode requires the OS-7 BIOS above plus both of the following raw firmware images:
 
@@ -52,7 +47,7 @@ SmartWriter may also be named `wp.rom` or `wp_r80.rom`.
 
 ## Extensions
 
-Content that can be loaded by the Gearcoleco core have the following file extensions:
+Gearcoleco supports the following file extensions.
 
 - .col
 - .cv
@@ -83,8 +78,8 @@ Frontend-level settings or features that the Gearcoleco core respects.
 | Run-Ahead         | ✔         |
 | Netplay           | ✔         |
 | Core Options      | ✔         |
-| [Memory Monitoring (achievements)](../guides/memorymonitoring.md) | ✔         |
-| RetroArch Cheats  | ✔         |
+| [Memory Monitoring](../guides/memorymonitoring.md) | ✔ (achievements in ColecoVision mode only) |
+| [RetroArch Cheats](../guides/cheat-codes.md) | ✔ (RetroArch handled) |
 | Native Cheats     | ✕         |
 | Controls          | ✔         |
 | Remapping         | ✔         |
@@ -112,6 +107,8 @@ The Gearcoleco core saves/loads to/from these directories.
 | File  | Description            |
 |:-----:|:----------------------:|
 | *.srm | Cartridge battery save |
+| `<content name>.keys` | ADAM keyboard mappings for this game |
+| `ADAM.keys` | ADAM keyboard mappings for all games |
 | *.gearcoleco.ddp | ADAM data pack working copy, when writable media is enabled |
 | *.gearcoleco.dsk | ADAM disk working copy, when writable media is enabled |
 
@@ -166,9 +163,9 @@ ADAM save states validate the firmware, cartridge and mounted media, and restore
 
 ## Core options
 
-The Gearcoleco core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
-Settings with (restart) means that core has to be closed for the new setting to be applied on next launch.
+For **Cartridge Hardware** and **ADAM Writable Media**, choose **Close Content** and load the content again. For other settings marked (restart), choose **Quick Menu > Restart**.
 
 - **Cartridge Hardware (restart)** [gearcoleco_cartridge_hardware] (**ColecoVision**|ADAM)
 
@@ -252,7 +249,7 @@ Settings with (restart) means that core has to be closed for the new setting to 
     - *1* is the lowest sensitivity.
     - *10* is the highest sensitivity.
 
-### Joypad
+## Joypad
 
 | Coleco Controller                   | RetroPad Inputs                                |
 |-------------------------------------|------------------------------------------------|
@@ -277,20 +274,15 @@ Settings with (restart) means that core has to be closed for the new setting to 
 | Purple                              | ![](../image/retropad/retro_right_stick.png)  Right Analog Y  |
 | Blue                                | ![](../image/retropad/retro_right_stick.png)  Right Analog X  |
 
-### ADAM Keyboard
+## ADAM Keyboard
 
-ADAM uses the frontend's keyboard callback with fixed mappings. Letters, digits, punctuation, Return, Backspace, Tab and arrow keys type normally. Shift, Control and Caps Lock retain their ADAM modifier functions.
+You can remap the ADAM keyboard. Letters, digits, punctuation, Return, Backspace, Tab and arrow keys type normally. Shift, Control and Caps Lock retain their ADAM modifier functions.
 
-!!! important "Enable RetroArch Game Focus before typing"
-    RetroArch normally assigns keyboard shortcuts to letters, Space, Escape and function keys. For example, F1 opens its menu, F2/F4 save/load states, F toggles fullscreen, H resets, P pauses, Space toggles fast-forward, and Escape quits. ADAM needs these keys for typing and its SmartKeys.
+Enable [Game Focus](../guides/input-and-controls.md#cores-with-direct-keyboard-input) with **Scroll Lock** before typing or opening the keyboard mapper. Toggle it off to use RetroArch hotkeys again. You can also set **Settings > Input > Auto Enable 'Game Focus' Mode** to **Detect**. Gearcoleco requests keyboard input only in ADAM mode.
 
-    Set **Settings > Input > Auto Enable 'Game Focus' Mode** to **Detect**, or toggle Game Focus manually (Scroll Lock by default) before typing. Gearcoleco requests keyboard input when ADAM loads, allowing automatic detection; ordinary ColecoVision startup does not request it. RetroArch's default automatic Game Focus setting is Off.
+Press **Ctrl+F1** (**Cmd+F1** on macOS) to open the mapper. Choose **This Game** or **All Games**. Click or tap an ADAM key, then press the key on your keyboard. Close the mapper to save. A game's own mappings take priority. **Ctrl+F2** (**Cmd+F2** on macOS) toggles the game's mappings while keeping the global ones active.
 
-    Toggle Game Focus off again before using RetroArch shortcuts. If your keyboard lacks Scroll Lock, assign **Settings > Input > Hotkeys > Game Focus Toggle** to F10. Gearcoleco leaves F9-F12 and Scroll Lock unmapped in ADAM.
-
-See [RetroArch's direct keyboard input guidance](../guides/input-and-controls.md#cores-with-direct-keyboard-input) for Game Focus and frontend hotkey configuration. The core cannot suppress frontend shortcuts before Game Focus is enabled or account for arbitrary custom frontend bindings.
-
-With Game Focus enabled, the ADAM special keys are:
+The special keys have these defaults.
 
 | Host key | ADAM key |
 |----------|----------|

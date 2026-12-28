@@ -1,9 +1,9 @@
 ---
-title: "Gearboy – Nintendo Game Boy / Color core for RetroArch"
-description: "RetroArch Gearboy core (Nintendo Game Boy / Color): BIOS files, core options and controls. Gearboy is an open source, cross-platform Nintendo Game Boy (DMG), Game Boy Color (GBC), and Super Game Boy…"
+title: "Gearboy – Nintendo Game Boy / Color / Super Game Boy core for RetroArch"
+description: "Set up Game Boy, Game Boy Color and Super Game Boy games in RetroArch, including boot ROMs, link play, Barcode Boy and PS/2 keyboard input."
 ---
 
-# Nintendo - Game Boy / Color (Gearboy)
+# Nintendo - Game Boy / Color / Super Game Boy (Gearboy)
 
 ## Background
 
@@ -13,12 +13,13 @@ Gearboy is an open source, cross-platform Nintendo Game Boy (DMG), Game Boy Colo
 - Game Boy Color support.
 - Super Game Boy support, including borders and color palettes.
 - Game Link Cable support with two systems, independent controllers, configurable screens and audio, and two-ROM subsystem loading.
+- PS/2 keyboard input for LSDj and other compatible software.
 - Barcode Boy support with built-in cards and custom 13-digit barcodes.
 - Battery-backed RAM save support.
 - Save states.
 - Boot ROM (BIOS) support.
 - Game Genie and GameShark cheat support.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Gearboy core has been authored by:
 
@@ -32,14 +33,12 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 ## BIOS
 
-Gearboy does not require boot ROM (BIOS) files, but they can be used optionally.
+All four BIOS files are optional.
 
 When enabled, a boot ROM runs as it does on original hardware. Invalid ROMs may fail to boot, and the selected boot ROM may enable hardware differences for systems such as Game Boy Pocket or Game Boy Advance.
 
-Required or optional firmware files go in the frontend's system directory.
-
 !!! attention
-	Place boot ROM files in RetroArch's system directory, then enable the [DMG Bootrom](#core-options) or [GBC Bootrom](#core-options) core option.
+	Place the files in RetroArch's system directory. For `dmg_boot.bin` or `cgb_boot.bin`, enable [DMG Bootrom](#core-options) or [GBC Bootrom](#core-options) and restart the game. Gearboy detects the Super Game Boy BIOS automatically.
 
 | Filename     | Description                        | Size       | md5sum                           |
 |:------------:|:----------------------------------:|:----------:|:--------------------------------:|
@@ -48,13 +47,13 @@ Required or optional firmware files go in the frontend's system directory.
 | SGB1.sfc     | Super Game Boy BIOS - Optional     | 256 KiB    | b15ddb15721c657d82c5bab6db982ee9 |
 | SGB2.sfc     | Super Game Boy 2 BIOS - Optional   | 512 KiB    | 8ecd73eb4edf7ed7e81aef1be80031d5 |
 
-The checksums above identify the original boot ROMs. Other boot ROM images of the corresponding sizes can also be loaded.
+Gearboy also accepts other DMG and CGB boot ROMs of the sizes shown above.
 
 The Super Game Boy BIOS is the SNES cartridge ROM. Gearboy reads its default palette and border from it in Super Game Boy mode, and shows that border until the game sends its own. `SGB1.sfc` can be any of the three Super Game Boy revisions (Japan, Rev 1 or Rev 2; the checksum above is one of them) and `SGB2.sfc` is Super Game Boy 2 (Japan). Other files are ignored, and `SGB1.sfc` is tried first. It is not used in linked mode.
 
 ## Extensions
 
-Content that can be loaded by the Gearboy core have the following file extensions:
+Gearboy supports the following file extensions.
 
 - .gb
 - .dmg
@@ -106,7 +105,7 @@ Save states, and therefore rewind and run-ahead, are unavailable while a boot RO
 
 ### Directories
 
-The Gearboy core's library name is 'Gearboy'
+The Gearboy core's library name is 'Gearboy'.
 
 The Gearboy core saves/loads to/from these directories.
 
@@ -167,7 +166,7 @@ Linked save states contain both machines, both screens, and serial transfers in 
 
 ## Core options
 
-The Gearboy core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
 For settings marked (restart), choose **Quick Menu > Restart**. For **Game Link Cable Enable**, **Barcode Boy Mode** and **PS/2 Keyboard Mode**, choose **Close Content** and load the ROM again.
 
@@ -230,7 +229,7 @@ For settings marked (restart), choose **Quick Menu > Restart**. For **Game Link 
 
 - **DMG Palette** [gearboy_palette] (**Original**|Sharp|B/W|Autumn|Soft|Slime|Frost|Jade|Sunset)
 
-	Select a color palette for Game Boy DMG games.
+	Choose the colors used for the four shades of the original Game Boy screen.
 
 - **GBC Color Correction** [gearboy_color_correction] (**Disabled**|Enabled)
 
@@ -306,7 +305,7 @@ For settings marked (restart), choose **Quick Menu > Restart**. For **Game Link 
 
 - **PS/2 Keyboard Mode (restart)** [gearboy_ps2_keyboard] (**Auto**|Disabled|Enabled)
 
-	*Auto* attaches a PS/2 keyboard for LSDj and ROMs that declare keyboard support in the XT header. *Disabled* disconnects it. *Enabled* forces it on for other ROMs. Game Link Cable and Barcode Boy share the serial port with the keyboard, so only one can be active. Turn on **Game Focus** to type without triggering RetroArch hotkeys.
+	*Auto* attaches a PS/2 keyboard for LSDj and ROMs that declare keyboard support in the XT header. *Disabled* disconnects it. *Enabled* forces it on for other ROMs. Game Link Cable and Barcode Boy share the serial port with the keyboard, so only one can be active. Turn on [Game Focus](../guides/input-and-controls.md#cores-with-direct-keyboard-input) with **Scroll Lock** before typing to avoid triggering RetroArch hotkeys.
 
 - **Barcode Boy Mode (restart)** [gearboy_barcode_boy] (**Auto**|Disabled|Enabled)
 
@@ -366,7 +365,7 @@ The same mapping applies to both ports in linked mode. Port 1 controls Screen 1 
 
 ## External Links
 
-- [Official Gearboy Github Repository](https://github.com/drhelius/Gearboy)
+- [Official Gearboy GitHub Repository](https://github.com/drhelius/Gearboy)
 - [Libretro Gearboy Core info file](https://github.com/libretro/libretro-super/blob/master/dist/info/gearboy_libretro.info)
 - [Report Libretro Gearboy Core Issues Here](https://github.com/drhelius/Gearboy/issues)
 
