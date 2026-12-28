@@ -13,7 +13,7 @@ Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
 - CGA, EGA, VGA, Hercules, Cirrus Logic SVGA, 3dfx Voodoo Graphics and Voodoo2 support.
-- PC speaker, AdLib, Sound Blaster, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
+- PC speaker, AdLib, Sound Blaster up to the AWE32, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
 - Network and serial links through RetroArch netplay.
@@ -130,6 +130,7 @@ The Geardox core uses the following directories in **Settings > Directory**.
 | `geardox/3dfx_voodoo2/` | [3dfx Voodoo2 DOS driver](https://github.com/drhelius/Geardox/wiki/3dfx-Voodoo#the-glide-driver) package or `GLIDE2X.OVL` (driver kit 3.02.02 recommended) |
 | `geardox/mt32/` | MT-32 or CM-32L control and PCM ROMs, with any filenames. The core also searches the system directory itself. |
 | `geardox/soundfonts/` | General MIDI SoundFont (`.sf2` or `.sf3`) |
+| `geardox/awe32/awe32.raw` | [Sound Blaster AWE32 ROM](https://github.com/drhelius/Geardox/wiki/Sound-Blaster-AWE32#the-rom) (1 MB), needed by the AWE32 |
 
 **Frontend's Save directory**
 
@@ -230,6 +231,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 - **Built-in General MIDI Volume** [geardox_gm_volume] (**100**|0-200)
 
 	Adjust the built-in General MIDI synthesizer.
+
+- **AWE32 Volume** [geardox_awe32_volume] (**100**|0-200)
+
+	Adjust the instruments that the Sound Blaster AWE32 plays.
 
 ### Input
 
@@ -347,9 +352,9 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	*Real* emulates seek, rotation and spin-up delays. *Fast* shortens them while preserving transfer rates. *Auto* uses *Fast* for games and *Real* for other content.
 
-- **Sound Card (Close and Reopen)** [geardox_sound_card] (None|AdLib|Sound Blaster 1.5|Sound Blaster 2.0|Sound Blaster Pro|Sound Blaster Pro 2|**Sound Blaster 16**)
+- **Sound Card (Close and Reopen)** [geardox_sound_card] (None|AdLib|Sound Blaster 1.5|Sound Blaster 2.0|Sound Blaster Pro|Sound Blaster Pro 2|**Sound Blaster 16**|Sound Blaster AWE32)
 
-	Select the same card in the game's setup. The default Sound Blaster 16 uses port `220`, IRQ 5, DMA 1 and high DMA 5. *None* leaves the PC speaker available.
+	Select the same card in the game's setup. The default Sound Blaster 16 uses port `220`, IRQ 5, DMA 1 and high DMA 5. The [AWE32](https://github.com/drhelius/Geardox/wiki/Sound-Blaster-AWE32) uses the same settings and needs its [ROM](#directories). *None* leaves the PC speaker available.
 
 - **Sound Card IRQ (Close and Reopen)** [geardox_sound_irq] (**5**|7)
 
@@ -357,7 +362,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **Sound Card DMA (Close and Reopen)** [geardox_sound_dma] (**1**|3)
 
-	Set the Sound Blaster 8-bit DMA channel. The Sound Blaster 16 uses channel 5 for high DMA.
+	Set the Sound Blaster 8-bit DMA channel. The Sound Blaster 16 and AWE32 use channel 5 for high DMA.
 
 - **MPU-401 (Close and Reopen)** [geardox_mpu] (**Intelligent**|UART Only|Off)
 
