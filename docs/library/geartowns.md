@@ -1,6 +1,6 @@
 ---
 title: "Geartowns – Fujitsu FM Towns core for RetroArch"
-description: "RetroArch Geartowns core (Fujitsu FM Towns): BIOS files, core options and controls. Geartowns is an open source, cross-platform Fujitsu FM Towns emulator written in C++."
+description: "Set up FM Towns and Marty firmware in RetroArch, choose a machine, load and swap disks, and use the mouse and virtual keyboard."
 ---
 
 # Fujitsu - FM Towns (Geartowns)
@@ -22,9 +22,11 @@ Geartowns is an open source, cross-platform Fujitsu FM Towns emulator written in
     * Original FM Towns gamepad (2 buttons)
     * FM Towns Marty gamepad (2 buttons and Zoom)
     * 6 button gamepad
-    * FM Towns mouse, also from an analog stick
-- FM Towns keyboard support with an in-core keyboard mapper, kept per game.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+    * FM Towns mouse, also from an analog stick or the D-pad
+- FM Towns keyboard support with a virtual keyboard and per-game or global key mappings.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+
+See the [Geartowns wiki](https://github.com/drhelius/Geartowns/wiki) for the full [libretro core guide](https://github.com/drhelius/Geartowns/wiki/Libretro-Core).
 
 The Geartowns core has been authored by:
 
@@ -120,7 +122,7 @@ MAME zips need to be non-merged sets. In split sets, `fmtownshr.zip` and `fmtown
 
 ## Extensions
 
-Content that can be loaded by the Geartowns core have the following file extensions:
+Geartowns supports the following file extensions.
 
 - .cue
 - .chd
@@ -158,7 +160,7 @@ Frontend-level settings or features that the Geartowns core respects.
 | Netplay           | ✔ (gamepads and mouse) |
 | Core Options      | ✔         |
 | [Memory Monitoring (achievements)](../guides/memorymonitoring.md) | ✔         |
-| RetroArch Cheats  | ✔         |
+| [RetroArch Cheats](../guides/cheat-codes.md) | ✔ (RetroArch handled) |
 | Native Cheats     | ✕         |
 | Controls          | ✔         |
 | Remapping         | ✔         |
@@ -189,7 +191,7 @@ States saved by the Geartowns desktop application can't be loaded by the core.
 
 ## Starting without content
 
-The core can start without content. The BIOS waits for a boot disk; add a CD-ROM or floppy image with **Disc Control > Load New Disc** and insert it.
+Choose **Start Core** to boot without content. While the BIOS waits for a boot disk, add a CD-ROM or floppy image with **Disc Control > Load New Disc** and insert it.
 
 ## Disk control
 
@@ -200,6 +202,8 @@ Each drive keeps its own disk. When the selected entry belongs to another drive,
 When content is opened again, the disk RetroArch remembers is used for CD-ROM entries. Floppy disk content always starts from its first disk.
 
 Load an `m3u` playlist to add several CD-ROM or floppy images to the disk control list. Playlists can mix CD-ROM and floppy images; when they do, the first image of the other media type is also inserted at startup. Hard disk lines attach the disk to a SCSI ID instead; hard disks aren't in the disk control list and can't be swapped. Enable **Floppy MultiDrive** to also insert the floppy disk that follows the boot floppy into drive 2, wrapping to the start of the list.
+
+A playlist line can name a folder by its absolute path or a path relative to the playlist. For example, add `Transfer|My files` after the boot disc to make the `Transfer` folder available as **My files** in **Disc Control**. The frontend must support directory access. The folder becomes a read-only data CD with 8.3 file names and no boot sector or audio tracks. Eject and reinsert it after changing the files.
 
 Custom labels for the disk control list can be set with `DISK_FILE|DISK_LABEL`. On a `zip` with several floppy images, each entry shows the label followed by the image name. A blank label (`DISK_FILE|`) shows only the disk index. A `#SAVEDISK:DiskName` line adds a formatted blank 2HD save disk; `DiskName` is optional and is stored as the D77 disk name, not as a volume label on the disk. Save disks are created in the frontend's save directory as `[M3U_FILE_NAME].save[N].d77` and labelled `Save Disk N`, counting from 0.
 
@@ -222,7 +226,9 @@ Some software asks for a blank user or save disk. Enable **Save Disk** to add a 
 
 Load a hard disk image as content to boot from it, or list it in an `m3u` playlist with the CD-ROM a game installs from or runs with. A bootable CD boots before the disk; set **Boot Device** to the disk's SCSI ID to boot it with the CD in the drive. The 1F/2F and later models have a SCSI interface built in; the Model 1/2 gets its SCSI card while a hard disk is loaded, and the Marty has none. With only a hard disk, **Model** on Auto picks the Model 1/2, and **Main RAM** on Auto gives at least 4 MB while a hard disk is loaded, which Towns OS V2.1 needs to start from one. A CD-ROM game the database knows keeps its own RAM instead, unless **Boot Device** is a hard disk or the game runs from one.
 
-Geartowns never writes to the original hard disk image. The first time the machine writes to it, the image is copied to the save directory as `<image name>.save.<extension>` (`.save.hdd`, raw, for a CHD), and from then on that working copy is used and updated. Changes are written a few seconds after the machine stops writing and when the content is closed. Delete the working copy to return to the original image. The first write to a large image copies all of it, which takes a moment. Two hard disk images with the same name can't be loaded together, and a working copy whose size doesn't match its image is not used; the content doesn't load until it is renamed or deleted.
+Geartowns never writes to the original hard disk image. On the first write, Geartowns copies the entire disk to `<image name>.save.<extension>` in the save directory. A CHD becomes a raw `.save.hdd` file. Copying a large disk can take a moment. Geartowns saves changes during long writes, a few seconds after disk activity stops and when you close the content. Delete the working copy to return to the original image.
+
+Give each hard disk a different file name. If a working copy has a different size from its original image, rename the working copy before loading the content again.
 
 Towns OS keeps its hard disk drive setup in the CMOS, not on the disk, and only uses the partitions that have a drive letter there. With **Assign Drive Letters** enabled, the default, every power-on and restart gives the partitions of each loaded hard disk that have none the free drive letters from D:, so a disk installed on another model or emulator boots; letters already set are kept. Disabled, such a disk stops with a message that the boot drive is not registered until it is added: boot the Towns OS V2.1 CD with the disk loaded, open Drive Configuration in TownsMENU's Settings menu, click the disk's SCSI ID, choose Add Drive and Execute, then restart without the CD.
 
@@ -230,7 +236,7 @@ Hard disks run at the real machine's pace. **Fast Hard Disk Timing** shortens th
 
 ## IC memory card
 
-Every model has a slot for a battery-backed SRAM card, which Towns OS uses as a drive. Set **IC Memory Card** to *Per Game* for a card named after the content, `<content name>.icm`, or to *Shared* for one card, `geartowns.icm`, for all content. Both are kept in the save directory. A missing card is created blank with **IC Memory Card Size**; an existing card keeps its size. Card images are raw, a whole number of KB up to 64 MB. Changes are written a few seconds after the machine stops writing and when the content is closed.
+Every model has a slot for a battery-backed SRAM card, which Towns OS uses as a drive. Set **IC Memory Card** to *Per Game* for a card named after the content, `<content name>.icm`, or to *Shared* for one card, `geartowns.icm`, for all content. Both are kept in the save directory. A missing card is created blank with **IC Memory Card Size**; an existing card keeps its size. Card images are raw, a whole number of KB up to 64 MB. Geartowns saves changes a few seconds after the last write and when you close the content.
 
 To use the card in Towns OS V2.1, add `DEVICE=\SYS\TICM.SYS /U0` to `CONFIG.SYS`; the driver shows the card's drive letter at boot. Format the card with `TICMFMT E: /S1024`, the size in KB. That driver uses at most 8 MB of a card, and on the UX and the Marty cards larger than 2 MB lose data in transfers that cross from their second 1 MB bank into the third.
 
@@ -253,7 +259,7 @@ Loading a state sends the instruments again, and the music goes on from the next
 
 ## CMOS
 
-The FM Towns keeps its settings in 8 KB of battery-backed CMOS: the boot device, Towns OS settings and the OAK/2 kana-kanji user dictionary. By default the core keeps one CMOS for all content in the save directory, as on the real machine, so settings made by one program are seen by the others. The CMOS is saved a few seconds after it changes, on restart and when the content is closed. Set **CMOS** to *Per Game* to keep a separate CMOS in each content's `.srm` save file instead.
+The FM Towns stores the boot device, Towns OS settings and the OAK/2 kana-kanji user dictionary in 8 KB of battery-backed CMOS. By default, all content running on the same model shares one CMOS file in the save directory. The CMOS is saved a few seconds after it changes, on restart and when the content is closed. Set **CMOS** to *Per Game* to keep a separate CMOS in each content's `.srm` save file instead.
 
 A new CMOS starts with the stock OAK/2 user dictionary that Towns OS boot disks install. Some games, such as Kyuukyoku Tiger, need it and stop at the Towns OS logo without it. On models with two floppy drives it also starts with Towns OS single-drive mode off, so floppy games such as Rance 2 find their second disk in drive B; a shared CMOS file from an older core version is updated once to match. Delete the CMOS file to start again with a new CMOS.
 
@@ -283,7 +289,7 @@ The subfolders and MAME zips directly inside `geartowns` are searched too, and t
 
 | File                              | Description              |
 |:---------------------------------:|:------------------------:|
-| `<model>.geartowns.cmos`          | Shared CMOS, one per model (`model1_2`, `1f_2f`, `10f_20f`, `cx`, `ux`, `ug`, `hg`, `hr`, `ur`, `me`, `ma`, `mx`, `mf_fresh`, `hc`, `marty`) |
+| `<model>.geartowns.cmos`          | Shared CMOS, one per model (`model1_2`, `1f_2f`, `10f_20f`, `cx`, `ux`, `ug`, `hg`, `hr`, `ur`, `me`, `ma`, `mx`, `mf_fresh`, `ea`, `fresh_e`, `hc`, `fresh_fs`, `marty`) |
 | *.srm                             | Per game CMOS            |
 | `<image name>.<CRC32>.geartowns.d77` | Floppy disk working copy |
 | `<image name>.<CRC32>.<N>.geartowns.d77` | Working copy of disk N when an earlier disk of the same image is identical |
@@ -293,7 +299,8 @@ The subfolders and MAME zips directly inside `geartowns` are searched too, and t
 | `<image name>.save.<extension>`   | Hard disk working copy   |
 | `<content name>.icm`              | Per game IC memory card  |
 | `geartowns.icm`                   | Shared IC memory card    |
-| `<content name>.keys`             | Keyboard mapper changes  |
+| `<content name>.keys`             | Key mappings for this game |
+| `geartowns.keys`                  | Key mappings for all games |
 
 **Frontend's State directory**
 
@@ -312,9 +319,9 @@ The subfolders and MAME zips directly inside `geartowns` are searched too, and t
 
 ## Core options
 
-The Geartowns core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
-Settings marked (restart) take effect after reloading the content.
+For **Boot Device**, **Assign Drive Letters** and **Clock Start**, choose **Quick Menu > Restart**. **Preload CD-ROM** takes effect the next time you insert a disc. For other settings marked (restart), choose **Close Content** and load the content again.
 
 - **Aspect Ratio** [geartowns_aspect_ratio] (1:1 PAR|**4:3 DAR**|16:9 DAR|16:10 DAR)
 
@@ -328,7 +335,7 @@ Settings marked (restart) take effect after reloading the content.
 
 	Skip frames to avoid audio crackling when the device is too slow. *Auto* skips when the frontend reports that the audio buffer is about to run out, *Manual* uses **Frameskip Threshold (%)**.
 
-- **Frameskip Threshold (%)** [geartowns_frameskip_threshold] (**33**|15-60)
+- **Frameskip Threshold (%)** [geartowns_frameskip_threshold] (**33**|15-60 in steps of 3)
 
 	With *Manual* frameskip, skip frames while the audio buffer is below this percentage. Higher values reduce crackling but skip more frames. Shown when **Frameskip** is *Manual*.
 
@@ -360,6 +367,18 @@ Settings marked (restart) take effect after reloading the content.
 
 	Volume of Geartowns's own General MIDI synth, as a percentage. An external MIDI port keeps its own volume.
 
+- **Virtual Keyboard Button** [geartowns_virtual_keyboard] (**L3**|R3|Off)
+
+	Choose the button on port 1 that shows or hides the [virtual keyboard](https://github.com/drhelius/Geartowns/wiki/Libretro-Core#virtual-keyboard). *Off* disables the gamepad shortcut. With **Game Focus** on, you can also press **Ctrl+F4** (**Cmd+F4** on Apple devices).
+
+- **Virtual Keyboard Position** [geartowns_virtual_keyboard_position] (**Bottom**|Top)
+
+	Choose which edge of the screen the keyboard covers. Press the right shoulder button to move it while playing.
+
+- **Virtual Keyboard Opacity** [geartowns_virtual_keyboard_opacity] (50%|65%|**85%**|100%)
+
+	Lower values show more of the game behind the keyboard. Key labels stay opaque.
+
 - **Allow Opposing Directions** [geartowns_up_down_allowed] (**Disabled**|Enabled)
 
 	Enable this option to press, quickly alternate, or hold both left and right, or up and down, at the same time.
@@ -372,13 +391,13 @@ Settings marked (restart) take effect after reloading the content.
 
 	Adjust FM Towns mouse sensitivity. Higher values move the cursor faster.
 
-- **Analog Stick Mouse** [geartowns_analog_mouse] (**Disabled**|Left stick|Right stick)
+- **Gamepad Mouse** [geartowns_analog_mouse] (**Disabled**|Left stick|Right stick|D-Pad)
 
-	Move the FM Towns mouse with an analog stick of the first controller. L2 and R2 are the mouse buttons. Needs a mouse port, port 2 by default.
+	Move the FM Towns mouse with a stick or the D-pad on controller 1. *D-Pad* takes over the directional buttons. Set a port to *Mouse* (port 2 by default).
 
-- **Analog Mouse Speed** [geartowns_analog_mouse_speed] (**5**|1-10)
+- **Gamepad Mouse Speed** [geartowns_analog_mouse_speed] (**5**|1-10)
 
-	Adjust how fast the analog stick moves the FM Towns mouse. Shown when **Analog Stick Mouse** is enabled.
+	Adjust how fast the stick or D-pad moves the mouse. Shown when **Gamepad Mouse** is enabled.
 
 - **Keyboard Layout** [geartowns_keyboard_layout] (**Host (US)**|Japanese positions)
 
@@ -428,6 +447,10 @@ Settings marked (restart) take effect after reloading the content.
 
 	The math coprocessor: an 80387 card on the 386 models, a 487SX card on the HR, ME, MA, MF/Fresh and EA, built in on the MX, Fresh E, HC and Fresh FS. Auto fits one when the game database names one for the game and Model is on Auto, otherwise it keeps the model's original, none on every emulated model but the MX, Fresh E, HC and Fresh FS, whose FPU can't be removed. The UX, UG, UR and Marty have no socket for it. A few games need one, and some run different code with one fitted.
 
+- **CPU Prefetch Queue (restart)** [geartowns_prefetch] (**Off**|On)
+
+	On 386 and 486 models, *On* lets the CPU execute instructions it fetched before a game overwrote them. Try it for software that depends on this behavior. *Off* is faster. The Pentium model ignores this setting.
+
 - **Speed Mode (restart)** [geartowns_speed_mode] (**Auto**|Compatible|High Speed)
 
 	The FM Towns II models, except the UX, run in compatible or high-speed mode. High speed cuts memory waits and turns on the 486 cache and the 2x CD-ROM where fitted. The system ROM sets the mode at reset from the CMOS, where TownsMENU saves it. Auto uses high speed when Model is on Auto and the game database picks a 486 model, otherwise it keeps the CMOS setting, compatible on a new CMOS. Some software misbehaves in high-speed mode.
@@ -474,7 +497,7 @@ Settings marked (restart) take effect after reloading the content.
 
 - **CMOS (restart)** [geartowns_cmos] (**Shared**|Per Game)
 
-	Where the battery-backed CMOS with the machine settings and the OAK/2 user dictionary is kept. 'Shared' keeps one CMOS for all content in the save directory, like the real machine. 'Per Game' keeps a separate CMOS in each content's save file, a better choice for netplay.
+	*Shared* keeps one [CMOS](#cmos) file per machine model. *Per Game* stores the settings in the game's `.srm` file and is recommended for netplay.
 
 - **CPU Dynarec** [geartowns_dynarec] (**Enabled**|Disabled)
 
@@ -513,13 +536,17 @@ The mouse is in port 2 by default. Set port 1 to *Mouse* to move it there; port 
 | Left button       | Left button    |
 | Right button      | Right button   |
 
-Without a mouse, enable **Analog Stick Mouse** to move the FM Towns mouse with an analog stick of the first controller.
+Enable **Gamepad Mouse** to control the mouse with the first controller.
 
 | RetroPad Inputs                              | FM Towns Mouse |
 |----------------------------------------------|----------------|
-| Left or right analog stick                   | Movement       |
+| Left stick, right stick or D-pad             | Movement       |
 | ![](../image/retropad/retro_l2.png)          | Left button    |
 | ![](../image/retropad/retro_r2.png)          | Right button   |
+
+## Virtual keyboard
+
+Press **L3** on port 1 to open the keyboard while the game runs. Select a key with the D-pad or left stick. **B** presses the key, **Y** holds or releases it, **R** moves the keyboard and **A** closes it. You can also click or tap keys.
 
 ## Keyboard
 
@@ -540,7 +567,7 @@ With *Japanese positions*, each key types the FM Towns key in the same place on 
 No host key types the FM Towns `]` key with *Japanese positions* until the [keyboard mapper](#keyboard-mapper) gives it one.
 
 !!! attention
-	Outside *Game Focus* mode, RetroArch does not pass keys bound to hotkeys or to RetroPad buttons to the core. With the default bindings this includes F1-F9, F11, Enter, Space, Escape, the cursor keys and many letters. Enable *Game Focus* (Scroll Lock by default) before typing, or set *Settings > Input > Auto Game Focus* to *Detect*. On keyboards without Scroll Lock, bind *Game Focus* to another key in *Settings > Input > Hotkeys*.
+	Outside *Game Focus* mode, RetroArch does not pass keys bound to hotkeys or to RetroPad buttons to the core. With the default bindings this includes F1-F9, F11, Enter, Space, Escape, the cursor keys and many letters. Enable *Game Focus* (Scroll Lock by default) before typing, or set *Settings > Input > Auto Enable 'Game Focus' Mode* to *Detect*. On keyboards without Scroll Lock, bind *Game Focus* to another key in *Settings > Input > Hotkeys > Game Focus (Toggle)*.
 
 Other keys that map to a different FM Towns key, in both layouts:
 
@@ -565,10 +592,10 @@ The FM Towns HALF/FULL, PF16-PF20, keypad 000 and dictionary keys have no host k
 
 Press Ctrl+F1 (Cmd+F1 on macOS) to stop the machine and show its keyboard. Click an FM Towns key with the mouse or a touch screen, then press the host key that should drive it; click the **x** on a host key to remove it. Press the same keys again, or click **Close**, to go back to the game. Ctrl+F2 (Cmd+F2 on macOS) turns the game's changes off and on. RetroArch keeps F1 and F2 for itself outside *Game Focus* mode.
 
-The changes are kept per game in a `<content name>.keys` file in the save directory, which can be edited by hand. The [Geartowns README](https://github.com/drhelius/Geartowns#key-files) lists its key names.
+Choose **This Game** to save mappings in `<content name>.keys` or **All Games** to save them in `geartowns.keys`. Both files are in the save directory. The [Geartowns wiki](https://github.com/drhelius/Geartowns/wiki/Keyboard-Mapper#key-files) lists the key names for manual editing.
 
 ## External Links
 
-- [Official Geartowns Github Repository](https://github.com/drhelius/Geartowns)
+- [Official Geartowns GitHub Repository](https://github.com/drhelius/Geartowns)
 - [Libretro Geartowns Core info file](https://github.com/libretro/libretro-super/blob/master/dist/info/geartowns_libretro.info)
 - [Report Libretro Geartowns Core Issues Here](https://github.com/drhelius/Geartowns/issues)

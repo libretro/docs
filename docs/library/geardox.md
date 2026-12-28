@@ -1,6 +1,6 @@
 ---
 title: "Geardox – DOS core for RetroArch"
-description: "RetroArch Geardox core (DOS): supported files, core options and controls. Geardox is an open source, cross-platform MS-DOS PC emulator written in C++."
+description: "Run DOS games in RetroArch with Geardox. Load folders, archives and disk images, choose PC hardware and configure gamepads, keyboard and mouse."
 ---
 
 # DOS (Geardox)
@@ -9,15 +9,15 @@ description: "RetroArch Geardox core (DOS): supported files, core options and co
 
 Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 
-- 386, 486 and Pentium emulation with configurable CPU speed, RAM and FPU.
+- 386, 486, Pentium, Pentium MMX and Pentium II emulation with configurable CPU speed, RAM and FPU.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
-- CGA, EGA, VGA, Cirrus Logic SVGA and 3dfx Voodoo Graphics support.
-- PC speaker, AdLib, Sound Blaster, Gravis UltraSound and MPU-401 with built-in MT-32 and General MIDI synthesizers.
+- CGA, EGA, VGA, Hercules, Cirrus Logic SVGA, 3dfx Voodoo Graphics, Voodoo2 and Voodoo2 SLI support.
+- PC speaker, AdLib, Sound Blaster up to the AWE32, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
 - Network and serial links through RetroArch netplay.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation 3, Nintendo GameCube, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 See the [Geardox wiki](https://github.com/drhelius/Geardox/wiki) for the full [libretro core guide](https://github.com/drhelius/Geardox/wiki/Libretro-Core).
 
@@ -35,7 +35,7 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 Geardox includes SeaBIOS, SeaVGABIOS and FreeDOS. No external BIOS or DOS files are required.
 
-Optional MS-DOS setup disks, drivers and MIDI files go in the frontend's [system directory](#directories).
+Optional MS-DOS setup disks, drivers, the AWE32 ROM and MIDI files go in the frontend's [system directory](#directories).
 
 ## Extensions
 
@@ -101,7 +101,7 @@ Use **Quick Menu > Disc Control** to eject a CD or floppy, change **Current Disc
 
 ## Save states
 
-Use the same machine configuration when loading a state. The CPU speed may differ. States omit disk contents, and loading a state leaves floppy writes in place. See [Save states](https://github.com/drhelius/Geardox/wiki/Libretro-Core#save-states) for hard disk changes and compatibility.
+Use the same machine configuration when loading a state, including **Main RAM**, **3dfx Voodoo** and **Sound Card**. The CPU speed may differ. States omit disk contents, and loading a state leaves floppy writes in place. See [Save states](https://github.com/drhelius/Geardox/wiki/Libretro-Core#save-states) for hard disk changes and compatibility.
 
 !!! attention
     For run-ahead, use **Single Instance Mode** or **Preemptive Frames Mode**. A second instance can write to the same disks and damage game files.
@@ -126,9 +126,11 @@ The Geardox core uses the following directories in **Settings > Directory**.
 |:---------------------:|:---------------:|
 | `geardox/msdos/` | MS-DOS 5.0 through 6.22 setup disk images or a ZIP containing them |
 | `geardox/ultrasnd/` | Gravis UltraSound 4.11 installation disks, a ZIP of the disks or the installed software with its patches |
-| `geardox/3dfx/` | [3dfx Voodoo DOS driver](https://github.com/drhelius/Geardox/wiki/3dfx-Voodoo#the-glide-driver) ZIP or `GLIDE2X.OVL` (version 2.43 recommended) |
+| `geardox/3dfx/` | [3dfx Voodoo Graphics DOS driver](https://github.com/drhelius/Geardox/wiki/3dfx-Voodoo#the-glide-driver) package or `GLIDE2X.OVL` (version 2.43 recommended) |
+| `geardox/3dfx_voodoo2/` | [3dfx Voodoo2 DOS driver](https://github.com/drhelius/Geardox/wiki/3dfx-Voodoo#the-glide-driver) package or `GLIDE2X.OVL` (driver kit 3.02.02 recommended) |
 | `geardox/mt32/` | MT-32 or CM-32L control and PCM ROMs, with any filenames. The core also searches the system directory itself. |
 | `geardox/soundfonts/` | General MIDI SoundFont (`.sf2` or `.sf3`) |
+| `geardox/awe32/awe32.raw` | [Sound Blaster AWE32 ROM](https://github.com/drhelius/Geardox/wiki/Sound-Blaster-AWE32#the-rom) (1 MB), needed by the AWE32 |
 
 **Frontend's Save directory**
 
@@ -160,7 +162,7 @@ Use **Close Content** to finish writing changes. See [Files](https://github.com/
 
 ## Core options
 
-The Geardox core has the following options under **Quick Menu > Core Options**. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
 | Option label | When the change takes effect |
 | --- | --- |
@@ -218,6 +220,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	Adjust the Gravis UltraSound.
 
+- **Disney Sound Source Volume** [geardox_dss_volume] (**100**|0-200)
+
+	Adjust the Disney Sound Source.
+
 - **Built-in MT-32 Volume** [geardox_mt32_volume] (**100**|0-200)
 
 	Adjust the built-in MT-32 or CM-32L synthesizer.
@@ -225,6 +231,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 - **Built-in General MIDI Volume** [geardox_gm_volume] (**100**|0-200)
 
 	Adjust the built-in General MIDI synthesizer.
+
+- **AWE32 Volume** [geardox_awe32_volume] (**100**|0-200)
+
+	Adjust the instruments that the Sound Blaster AWE32 plays.
 
 ### Input
 
@@ -290,11 +300,11 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 ### System
 
-- **Model (Close and Reopen)** [geardox_model] (386SX-20|386DX-33|486DX-33|486SX-33|**486DX2-66**|486DX4-100|Pentium 75|Pentium 90|Pentium 100|Pentium 133|Pentium 166|Pentium 200)
+- **Model (Close and Reopen)** [geardox_model] (386SX-20|386DX-33|486DX-33|486SX-33|**486DX2-66**|486DX4-100|Pentium 75|Pentium 90|Pentium 100|Pentium 133|Pentium 166|Pentium 200|Pentium MMX 166|Pentium MMX 200|Pentium MMX 233|Pentium II 233|Pentium II 266|Pentium II 300)
 
 	Choose the PC to emulate. Try a 386 or turn off **Turbo** if a game runs too fast.
 
-- **CPU Speed (Close and Reopen)** [geardox_cpu_clock] (**Model Default**|16 MHz|20 MHz|25 MHz|33 MHz|40 MHz|50 MHz|60 MHz|66 MHz|75 MHz|90 MHz|100 MHz|120 MHz|133 MHz|166 MHz|200 MHz)
+- **CPU Speed (Close and Reopen)** [geardox_cpu_clock] (**Model Default**|16 MHz|20 MHz|25 MHz|33 MHz|40 MHz|50 MHz|60 MHz|66 MHz|75 MHz|90 MHz|100 MHz|120 MHz|133 MHz|166 MHz|200 MHz|233 MHz|266 MHz|300 MHz)
 
 	*Model Default* uses the model's original CPU clock. Changing the clock leaves the timing of the other devices unchanged.
 
@@ -314,13 +324,17 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	Set the type of floppy drive B. *Auto* follows the same rules as drive A.
 
-- **Video Card (Close and Reopen)** [geardox_video_card] (**Model Default**|IBM CGA|IBM EGA|VGA|SVGA Cirrus GD5428 ISA|SVGA Cirrus GD5428 VL-Bus|SVGA Cirrus GD5446 PCI)
+- **Video Card (Close and Reopen)** [geardox_video_card] (**Model Default**|IBM CGA|IBM EGA|VGA|SVGA Cirrus GD5428 ISA|SVGA Cirrus GD5428 VL-Bus|SVGA Cirrus GD5446 PCI|Hercules Graphics Card)
 
-	*Model Default* selects a Cirrus GD5428 on ISA for a 386 or VL-Bus for a 486, and a PCI GD5446 for a Pentium. A card that needs an unavailable VL-Bus or PCI slot falls back to the ISA GD5428.
+	*Model Default* selects a Cirrus GD5428 on ISA for a 386 or VL-Bus for a 486, and a PCI GD5446 for a Pentium. A card that needs an unavailable VL-Bus or PCI slot falls back to the ISA GD5428. The *Hercules Graphics Card* is monochrome, for games that support it.
 
-- **3dfx Voodoo Graphics (Close and Reopen)** [geardox_voodoo] (**Off**|On)
+- **3dfx Voodoo (Close and Reopen)** [geardox_voodoo] (**Off**|Voodoo Graphics|Voodoo2|Voodoo2 SLI)
 
-	Add a 4 MB 3dfx Voodoo Graphics card to a Pentium PC. Some games also need [GLIDE2X.OVL](#directories).
+	Add a 4 MB 3dfx Voodoo Graphics, a 12 MB Voodoo2 or two Voodoo2 cards in SLI to a Pentium PC. *Voodoo2 SLI* can be faster at 800x600, allows 1024x768 with a depth buffer, and uses the same driver as the *Voodoo2*. Some DOS games only support the Voodoo Graphics. Some games also need the [GLIDE2X.OVL](#directories) of the selected card.
+
+- **CPU Prefetch Queue (Close and Reopen)** [geardox_prefetch] (**Off**|On)
+
+	Run the instructions a game has just overwritten from the CPU's prefetch queue, as real 386s and 486s do. A few old games need it, usually for their copy protection. *Off* is faster. The Pentium models do not use it.
 
 - **Mouse (Close and Reopen)** [geardox_mouse] (None|**PS/2**|Serial (COM1))
 
@@ -338,9 +352,9 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	*Real* emulates seek, rotation and spin-up delays. *Fast* shortens them while preserving transfer rates. *Auto* uses *Fast* for games and *Real* for other content.
 
-- **Sound Card (Close and Reopen)** [geardox_sound_card] (None|AdLib|Sound Blaster 1.5|Sound Blaster 2.0|Sound Blaster Pro|Sound Blaster Pro 2|**Sound Blaster 16**)
+- **Sound Card (Close and Reopen)** [geardox_sound_card] (None|AdLib|Sound Blaster 1.5|Sound Blaster 2.0|Sound Blaster Pro|Sound Blaster Pro 2|**Sound Blaster 16**|Sound Blaster AWE32)
 
-	Select the same card in the game's setup. The default Sound Blaster 16 uses port `220`, IRQ 5, DMA 1 and high DMA 5. *None* leaves the PC speaker available.
+	Select the same card in the game's setup. The default Sound Blaster 16 uses port `220`, IRQ 5, DMA 1 and high DMA 5. The [AWE32](https://github.com/drhelius/Geardox/wiki/Sound-Blaster-AWE32) uses the same settings and needs its [ROM](#directories). *None* leaves the PC speaker available.
 
 - **Sound Card IRQ (Close and Reopen)** [geardox_sound_irq] (**5**|7)
 
@@ -348,7 +362,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **Sound Card DMA (Close and Reopen)** [geardox_sound_dma] (**1**|3)
 
-	Set the Sound Blaster 8-bit DMA channel. The Sound Blaster 16 uses channel 5 for high DMA.
+	Set the Sound Blaster 8-bit DMA channel. The Sound Blaster 16 and AWE32 use channel 5 for high DMA.
 
 - **MPU-401 (Close and Reopen)** [geardox_mpu] (**Intelligent**|UART Only|Off)
 
@@ -365,6 +379,10 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 - **Gravis UltraSound (Close and Reopen)** [geardox_gus] (**Off**|On)
 
 	Add a Gravis UltraSound at port `240` alongside the main sound card. Games that use its instrument patches need the [UltraSound software](#directories).
+
+- **Disney Sound Source (Close and Reopen)** [geardox_dss] (**Off**|On)
+
+	Connect a [Disney Sound Source](https://github.com/drhelius/Geardox/wiki/Audio-and-MIDI#disney-sound-source) to the parallel port. It can play digital audio alongside the main sound card.
 
 - **Serial Link (Next Netplay Session)** [geardox_serial_link] (**None**|Null Modem|Modem)
 
@@ -386,7 +404,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **Game Runs (Restart)** [geardox_game_target] (**Game**|3dfx Voodoo|Setup|DOS Prompt)
 
-	*Game* runs the configured program. *3dfx Voodoo* runs the 3dfx version on a Pentium if available, otherwise the regular program or DOS prompt. *Setup* runs the setup program if present. *DOS Prompt* starts on the game's drive.
+	*Game* runs the configured program. *3dfx Voodoo* runs the 3dfx version on a Pentium if available, otherwise the regular program or DOS prompt. It uses the Voodoo Graphics unless the game's descriptor or **3dfx Voodoo** selects the *Voodoo2* or *Voodoo2 SLI*. *Setup* runs the setup program if present. *DOS Prompt* starts on the game's drive.
 
 - **Game Saves (Close and Reopen)** [geardox_write_back] (**Save Directory**|Game Folder)
 
@@ -432,7 +450,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **3dfx Voodoo Render Thread** [geardox_voodoo_thread] (**On**|Off)
 
-	Render Voodoo graphics on separate CPU threads. Disable this to render on the main thread. Available on supported builds.
+	Render Voodoo graphics on separate CPU threads. Voodoo2 SLI uses one thread per card. *Off* renders on the main thread. Available on supported builds.
 
 ## Joypad
 
@@ -456,5 +474,5 @@ By default, press **L3** on port 1 or **Ctrl+F4** to toggle the [virtual keyboar
 
 - [Geardox repository](https://github.com/drhelius/Geardox)
 - [Geardox wiki](https://github.com/drhelius/Geardox/wiki)
-- [Geardox libretro core info file](https://github.com/drhelius/Geardox/blob/main/platforms/libretro/geardox_libretro.info)
+- [Geardox libretro core info file](https://github.com/libretro/libretro-super/blob/master/dist/info/geardox_libretro.info)
 - [Report an issue](https://github.com/drhelius/Geardox/issues)

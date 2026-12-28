@@ -1,6 +1,6 @@
 ---
 title: "Gearlynx – Atari Lynx core for RetroArch"
-description: "RetroArch Gearlynx core (Atari Lynx): BIOS files, core options and controls. Gearlynx is an open source, cross-platform Atari Lynx emulator written in C++."
+description: "Set up the Atari Lynx BIOS in RetroArch, rotate the screen, configure SD cartridges and link up to four systems with ComLynx."
 ---
 
 # Atari - Lynx (Gearlynx)
@@ -16,7 +16,7 @@ Gearlynx is an open source, cross-platform Atari Lynx emulator written in C++.
 - ComLynx link cable support with two to four systems, independent controllers, configurable screens and audio, and multi-ROM subsystem loading.
 - Configurable low-pass audio filter.
 - Internal database for automatic ROM detection and hardware selection when `Auto` is selected.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Gearlynx core has been authored by:
 
@@ -30,12 +30,7 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 ## BIOS
 
-Gearlynx requires a BIOS to work.
-
-Required firmware files go in the frontend's system directory.
-
-!!! attention
-	The Lynx boot ROM file is required for Gearlynx to function.
+Place `lynxboot.img` in RetroArch's system directory. The boot ROM must be exactly 512 bytes.
 
 | Filename     | Description                  | Size      | md5sum                           |
 |:------------:|:----------------------------:|:---------:|:--------------------------------:|
@@ -45,7 +40,7 @@ The checksum above identifies the recommended original BIOS. Other 512-byte BIOS
 
 ## Extensions
 
-Content that can be loaded by the Gearlynx core have the following file extensions:
+Gearlynx supports the following file extensions.
 
 - .lnx
 - .lyx
@@ -92,7 +87,7 @@ Frontend-level settings or features that the Gearlynx core respects.
 
 Achievements are supported in single-player mode and disabled in linked sessions. Save states, and therefore rewind, run-ahead and netplay, are also unavailable in linked sessions.
 
-RetroArch cheats use the `AAAA:VV` format with a RAM address, for example `0050:05` writes `$05` to RAM `$0050`. Join several codes with `+`. In linked mode, the same enabled cheat entries apply to both systems.
+RetroArch cheats use the `AAAA:VV` format with a RAM address, for example `0050:05` writes `$05` to RAM `$0050`. Join several codes with `+`. In linked mode, enabled cheats apply to every linked system.
 
 ### Directories
 
@@ -153,9 +148,9 @@ The multi-ROM subsystems expose every cartridge's save memory to the frontend. S
 
 ## Core options
 
-The Gearlynx core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
-Settings marked (restart) take effect after restarting or reloading the content.
+For **ComLynx Link Cable Enable** and **Link Players**, choose **Close Content** and load the ROM again. For other settings marked (restart), choose **Quick Menu > Restart**.
 
 - **Aspect Ratio** [gearlynx_aspect_ratio] (**1:1 PAR**|4:3 DAR|16:9 DAR|16:10 DAR)
 
@@ -177,6 +172,10 @@ Settings marked (restart) take effect after restarting or reloading the content.
 	- *Right* rotates the screen 90 degrees clockwise.
 	- *Disabled* forces the screen to remain in standard horizontal orientation.
 	- *180* rotates the screen upside down.
+
+- **Select Button Rotates Screen** [gearlynx_select_rotation] (**Disabled**|Enabled)
+
+	When enabled, press **Select** to cycle through *Disabled*, *Left*, *180* and *Right*. The D-pad follows the screen. In linked mode, each player rotates their own screen. Turning this option off, changing **Screen Rotation** or reloading the game restores the configured rotation.
 
 - **Console Type** [gearlynx_console_type] (**Auto**|Lynx I|Lynx II)
 
@@ -262,6 +261,7 @@ Single-player mode uses port 1. In linked mode, each port controls the screen wi
 |--------------------------|---------------------------------------------|
 | B                        | ![](../image/retropad/retro_b.png)          |
 | Pause                    | ![](../image/retropad/retro_start.png)      |
+| Rotate Screen (when enabled) | ![](../image/retropad/retro_select.png) |
 | Up                       | ![](../image/retropad/retro_dpad_up.png)    |
 | Down                     | ![](../image/retropad/retro_dpad_down.png)  |
 | Left                     | ![](../image/retropad/retro_dpad_left.png)  |
@@ -276,7 +276,7 @@ Single-player mode uses port 1. In linked mode, each port controls the screen wi
 
 ## External Links
 
-- [Official Gearlynx Github Repository](https://github.com/drhelius/Gearlynx)
+- [Official Gearlynx GitHub Repository](https://github.com/drhelius/Gearlynx)
 - [Libretro Gearlynx Core info file](https://github.com/libretro/libretro-super/blob/master/dist/info/gearlynx_libretro.info)
 - [Report Libretro Gearlynx Core Issues Here](https://github.com/drhelius/Gearlynx/issues)
 

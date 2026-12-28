@@ -29,7 +29,7 @@ This is a list of cores that are related to each other in some way.
 
 ## ColecoVision
 
-- [Coleco - ColecoVision (Gearcoleco)](../library/gearcoleco.md)
+- [Coleco - ColecoVision / ADAM (Gearcoleco)](../library/gearcoleco.md)
 - [Coleco - ColecoVision (JollyCV)](../library/jollycv.md)
 
 ## CPC
@@ -85,7 +85,7 @@ This is a list of cores that are related to each other in some way.
 
 - [Nintendo - Game Boy / Color (Emux GB)](../library/emux_gb.md)
 - [Nintendo - Game Boy / Color (Gambatte)](../library/gambatte.md)
-- [Nintendo - Game Boy / Color (Gearboy)](../library/gearboy.md)
+- [Nintendo - Game Boy / Color / Super Game Boy (Gearboy)](../library/gearboy.md)
 - [Nintendo - Game Boy / Color (SameBoy)](../library/sameboy.md)
 - [Nintendo - Game Boy / Color (TGB Dual)](../library/tgb_dual.md)
 - [Nintendo - Game Boy Advance (mGBA)](../library/mgba.md)
@@ -204,7 +204,7 @@ This is a list of cores that are related to each other in some way.
 
 - [NEC - PC Engine / CD (Beetle PCE FAST)](../library/beetle_pce_fast.md)
 - [NEC - PC Engine SuperGrafx (Beetle SGX)](../library/beetle_sgx.md)
-- [NEC - PC Engine / SuperGrafx (Geargrafx)](../library/geargrafx.md)
+- [NEC - PC Engine / SuperGrafx / CD / LaserActive (Geargrafx)](../library/geargrafx.md)
 
 ## Cave Story
 

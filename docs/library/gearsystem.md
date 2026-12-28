@@ -1,9 +1,9 @@
 ---
-title: "Gearsystem – Sega MS/GG core for RetroArch"
-description: "RetroArch Gearsystem core (Sega MS/GG): BIOS files, core options and controls. Gearsystem is an open source, cross-platform Sega Master System, Game Gear, SG-1000, and Othello Multivision emulator…"
+title: "Gearsystem – Sega MS/GG/SG-1000 core for RetroArch"
+description: "Configure Master System, Game Gear and SG-1000 games in RetroArch, including BIOS files, Game Gear link play, light guns and SegaScope 3-D Glasses."
 ---
 
-# Sega - MS/GG (Gearsystem)
+# Sega - MS/GG/SG-1000 (Gearsystem)
 
 ## Background
 
@@ -19,7 +19,7 @@ Gearsystem is an open source, cross-platform Sega Master System, Game Gear, SG-1
 - Internal database for ROM detection.
 - Battery-backed RAM save support.
 - Game Genie and Pro Action Replay cheat support.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, ...), OpenDingux, RetroFW and QNX.
 
 The Gearsystem core has been authored by
 
@@ -33,14 +33,7 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 ## BIOS
 
-Gearsystem does not require BIOS (boot ROM) files, but they can be used optionally.
-
-When enabled, the BIOS runs as it does on original hardware. Invalid ROMs or ROMs for a different region or system may fail to boot. Disable the BIOS if this occurs.
-
-Required or optional firmware files go in the frontend's system directory.
-
-!!! attention
-	 If you’d like to use any BIOS, you can place the following files in RetroArch's system directory. Then, you need to enable [Master System BIOS](#core-options) and/or [Game Gear BIOS](#core-options) core options for these BIOS files to be used.
+Both BIOS files are optional. Place the file for your system in RetroArch's system directory, then enable [Master System BIOS](#core-options) or [Game Gear BIOS](#core-options) and restart the game. If the game fails to boot, check the BIOS region or disable the BIOS.
 
 | Filename     | Description                        | md5sum                           |
 |:------------:|:----------------------------------:|:--------------------------------:|
@@ -49,7 +42,7 @@ Required or optional firmware files go in the frontend's system directory.
 
 ## Extensions
 
-Content that can be loaded by the Gearsystem core have the following file extensions:
+Gearsystem supports the following file extensions.
 
 - .sms
 - .gg
@@ -101,7 +94,7 @@ Achievements are supported in single-player mode and disabled in linked sessions
 
 ### Directories
 
-The Gearsystem core's library name is 'Gearsystem'
+The Gearsystem core's library name is 'Gearsystem'.
 
 The Gearsystem core saves/loads to/from these directories.
 
@@ -158,9 +151,9 @@ Linked save states contain both machines, both screens, and link transfers in pr
 
 ## Core options
 
-The Gearsystem core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
-Settings marked (restart) take effect after restarting or reloading the content.
+For settings marked (restart), choose **Quick Menu > Restart** in single-player mode. After changing **Game Link Cable Enable**, or any other (restart) setting while linked, choose **Close Content** and load the ROMs again.
 
 - **System (restart)** [gearsystem_system] (**Auto**|Master System / Mark III|Game Gear (2 ASIC)|Game Gear (2 ASIC) SMS Mode|Game Gear (1 ASIC)|Game Gear (1 ASIC) SMS Mode|SG-1000 / Multivision|SG-1000 II)
 
@@ -278,16 +271,16 @@ Settings marked (restart) take effect after restarting or reloading the content.
 
 - **3D Glasses** [gearsystem_glasses] (**Both Eyes / OFF**|Left Eye|Right Eye|Side by Side (Full)|Side by Side (Half)|Anaglyph (Red/Cyan))
 
-    For games with 3D glasses support this option will let you choose to display only left or right eye, or both eyes in a stereoscopic format.
+    Choose how to display games designed for the SegaScope 3-D Glasses.
 
-    - *Both Eyes / OFF* is required for games with NO 3D support or if you want to display both eyes in 3D games.
+    - *Both Eyes / OFF* shows the normal video output. Use it for games without 3D support.
     - *Left Eye* displays the left eye only.
     - *Right Eye* displays the right eye only.
     - *Side by Side (Full)* displays both eyes next to each other, keeping the aspect ratio of each eye. Use it with XR glasses in 3D mode and with VR players set to full side by side.
     - *Side by Side (Half)* displays both eyes next to each other, squeezed into the aspect ratio of one eye. Use it with 3D TVs and with VR players set to half side by side.
     - *Anaglyph (Red/Cyan)* combines both eyes for red/cyan glasses.
 
-    Games that are not using the 3D glasses are shown on both eyes.
+    Games without 3D support show the same image to both eyes. Game Gear link sessions disable side-by-side and anaglyph output.
 
 - **3D Glasses Swap Eyes** [gearsystem_glasses_swap] (**Disabled**|Enabled)
 

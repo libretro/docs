@@ -1,9 +1,9 @@
 ---
-title: "Geargrafx – NEC PC Engine / SuperGrafx core for RetroArch"
-description: "RetroArch Geargrafx core (NEC PC Engine / SuperGrafx): BIOS files, core options and controls. Geargrafx is an open source, cross-platform PC Engine, TurboGrafx-16, and SuperGrafx emulator written in…"
+title: "Geargrafx – NEC PC Engine / SuperGrafx / CD / LaserActive core for RetroArch"
+description: "BIOS files, disc formats, core options and controls for PC Engine, SuperGrafx, CD-ROM² and LaserActive games with Geargrafx in RetroArch."
 ---
 
-# NEC - PC Engine / SuperGrafx (Geargrafx)
+# NEC - PC Engine / SuperGrafx / CD / LaserActive (Geargrafx)
 
 ## Background
 
@@ -24,7 +24,7 @@ Geargrafx is an open source, cross-platform PC Engine, TurboGrafx-16, and SuperG
 - VCE black and white mode, which can be disabled to keep colors like on an RGB modded console.
 - HES music ROM support.
 - Internal database for automatic ROM detection and hardware selection when `Auto` is selected.
-- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo WiiU, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, etc.), OpenDingux, RetroFW and QNX.
+- Supported platforms (libretro): Windows, Linux, macOS, Raspberry Pi, Android, iOS, tvOS, webOS, PlayStation Vita, PlayStation 3, Nintendo 3DS, Nintendo GameCube, Nintendo Wii, Nintendo Wii U, Nintendo Switch, Nintendo Switch 2, Emscripten, Classic Mini systems (NES, SNES, C64, etc.), OpenDingux, RetroFW and QNX.
 
 The Geargrafx core has been authored by:
 
@@ -38,25 +38,18 @@ A summary of the licenses behind RetroArch and its cores can be found [here](../
 
 ## BIOS
 
-Geargrafx requires a BIOS file to run CD-ROM and LaserActive games.
+HuCard and HES files run without a BIOS. For CD-ROM² and LaserActive games, place the firmware for the selected hardware in RetroArch's system directory.
 
-Required or optional firmware files go in RetroArch's system directory.
-
-!!! attention
-	System Card 3 is recommended for standard CD-ROM games. Some games require a different System Card or the Game Express BIOS.
-
-!!! attention
-	 You can choose the BIOS to use in the core options menu.
-
-|   Filename    |    Description                        |              md5sum              |
-|:-------------:|:-------------------------------------:|:--------------------------------:|
-| syscard3.pce  | Super CD-ROM2 System V3.xx - Required | 38179df8f4ac870017db21ebcbf53114 |
-| syscard2.pce  | CD-ROM System V2.xx - Optional        |                                  |
-| syscard1.pce  | CD-ROM System V1.xx - Optional        |                                  |
-| gexpress.pce  | Game Express CD Card - Optional       |                                  |
-| pac-n1.bin   | Japanese LaserActive PAC-N1 firmware  |                                  |
-| pce-lp1.bin  | Japanese LaserActive PCE-LP1 firmware, alternative to PAC-N1 |             |
-| pac-n10.bin  | US LaserActive PAC-N10 firmware       |                                  |
+| Filename | Description | MD5 |
+|:---------|:------------|:----|
+| syscard3.pce | Super CD-ROM² System Card 3 (default) | 38179df8f4ac870017db21ebcbf53114 |
+| syscard2.pce | System Card 2.0 | 3a456f0eccff039eb5ff045f56ec1c3b |
+| syscard2.pce | System Card 2.1 | 3cdd6614a918616bfc41c862e889dd79 |
+| syscard1.pce | System Card 1 | 2b7ccb3d86baa18f6402c176f3065082 |
+| gexpress.pce | Game Express CD Card | 6d2cb14fc3e1f65ceb135633d1694122 |
+| pac-n1.bin | LaserActive PAC-N1 (Japan) | f69f173b251d8bf7649b10a9167a10bf |
+| pce-lp1.bin | LaserActive PCE-LP1 (Japan, alternative to PAC-N1) | 761fea207d0eafd4cfd78da7c44cac88 |
+| pac-n10.bin | LaserActive PAC-N10 (US) | f0fb8a4605ac7eefbafd4f2d5a793cc8 |
 
 The **CD BIOS** option defaults to *System Card 3*. Known Game Express games automatically use `gexpress.pce`; *Force Game Express* is available for unrecognized or modified discs.
 
@@ -64,7 +57,7 @@ LaserActive LD-ROM² games require firmware for the selected **LaserActive Regio
 
 ## Extensions
 
-Content that can be loaded by the Geargrafx core have the following file extensions:
+Geargrafx supports the following file extensions.
 
 - .pce
 - .sgx
@@ -135,7 +128,7 @@ The Geargrafx core saves/loads to/from these directories.
 
 | File  | Description            |
 |:-----:|:----------------------:|
-| *.srm | Backup RAM save        |
+| *.srm | Per-game save, created only when the game uses backup RAM |
 | geargrafx_mb128.sav | Shared Memory Base 128 save |
 
 Memory Base 128 uses one shared save file across games when the device is enabled.
@@ -159,9 +152,9 @@ Memory Base 128 uses one shared save file across games when the device is enable
 
 ## Core options
 
-The Geargrafx core has the following options that can be tweaked from the core options menu. The default setting is bolded.
+Open **Quick Menu > Core Options** to change these settings. Defaults are shown in **bold**.
 
-Settings marked (restart) require restarting the content for the change to take effect.
+For settings marked (restart), choose **Close Content** and load the game again. **Preload CD-ROM** takes effect when the disc image loads.
 
 - **System (restart)** [geargrafx_console_type] (**Auto**|PC Engine (JAP)|SuperGrafx (JAP)|TurboGrafx-16 (USA))
 
@@ -300,7 +293,7 @@ Settings marked (restart) require restarting the content for the change to take 
 
 - **CD-ROM Speed (Not Recommended)** [geargrafx_cdrom_speed] (**1x (Default)**|2x|3x|4x|6x)
 
-    It is not recommended to change the default value (1x). Faster CD-ROM reads are not accurate and can break games, cutscenes and audio sync. Only use it to reduce loading times in games that need it.
+    Keep *1x* for normal drive timing. Higher speeds shorten reads but can disrupt cutscenes and audio sync. To shorten loading screens while preserving drive timing, try **Fast Forward CD-ROM Loads**.
 
 - **Preload CD-ROM (restart)** [geargrafx_cdrom_preload] (**Disabled**|Enabled)
 
