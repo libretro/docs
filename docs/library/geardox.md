@@ -12,7 +12,7 @@ Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 - 386, 486, Pentium, Pentium MMX and Pentium II emulation with configurable CPU speed, RAM and FPU.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
-- CGA, EGA, VGA, Hercules, Cirrus Logic SVGA, 3dfx Voodoo Graphics and Voodoo2 support.
+- CGA, EGA, VGA, Hercules, Cirrus Logic SVGA, 3dfx Voodoo Graphics, Voodoo2 and Voodoo2 SLI support.
 - PC speaker, AdLib, Sound Blaster up to the AWE32, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
@@ -328,9 +328,9 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	*Model Default* selects a Cirrus GD5428 on ISA for a 386 or VL-Bus for a 486, and a PCI GD5446 for a Pentium. A card that needs an unavailable VL-Bus or PCI slot falls back to the ISA GD5428. The *Hercules Graphics Card* is monochrome, for games that support it.
 
-- **3dfx Voodoo (Close and Reopen)** [geardox_voodoo] (**Off**|Voodoo Graphics|Voodoo2)
+- **3dfx Voodoo (Close and Reopen)** [geardox_voodoo] (**Off**|Voodoo Graphics|Voodoo2|Voodoo2 SLI)
 
-	Add a 4 MB 3dfx Voodoo Graphics or a 12 MB Voodoo2 card to a Pentium PC. Some DOS games only support the Voodoo Graphics. Some games also need the [GLIDE2X.OVL](#directories) of the selected card.
+	Add a 4 MB 3dfx Voodoo Graphics, a 12 MB Voodoo2 or two Voodoo2 cards in SLI to a Pentium PC. *Voodoo2 SLI* can be faster at 800x600, allows 1024x768 with a depth buffer, and uses the same driver as the *Voodoo2*. Some DOS games only support the Voodoo Graphics. Some games also need the [GLIDE2X.OVL](#directories) of the selected card.
 
 - **CPU Prefetch Queue (Close and Reopen)** [geardox_prefetch] (**Off**|On)
 
@@ -404,7 +404,7 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 - **Game Runs (Restart)** [geardox_game_target] (**Game**|3dfx Voodoo|Setup|DOS Prompt)
 
-	*Game* runs the configured program. *3dfx Voodoo* runs the 3dfx version on a Pentium if available, otherwise the regular program or DOS prompt. It uses the Voodoo Graphics unless the game's descriptor or **3dfx Voodoo** selects the *Voodoo2*. *Setup* runs the setup program if present. *DOS Prompt* starts on the game's drive.
+	*Game* runs the configured program. *3dfx Voodoo* runs the 3dfx version on a Pentium if available, otherwise the regular program or DOS prompt. It uses the Voodoo Graphics unless the game's descriptor or **3dfx Voodoo** selects the *Voodoo2* or *Voodoo2 SLI*. *Setup* runs the setup program if present. *DOS Prompt* starts on the game's drive.
 
 - **Game Saves (Close and Reopen)** [geardox_write_back] (**Save Directory**|Game Folder)
 
