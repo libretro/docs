@@ -12,7 +12,7 @@ Geardox is an open source, cross-platform MS-DOS PC emulator written in C++.
 - 386, 486, Pentium, Pentium MMX and Pentium II emulation with configurable CPU speed, RAM and FPU.
 - CPU dynamic recompiler (dynarec) on supported platforms.
 - Built-in game database and `.gdox` descriptors for automatic game configuration and startup.
-- CGA, EGA, VGA, Cirrus Logic SVGA, 3dfx Voodoo Graphics and Voodoo2 support.
+- CGA, EGA, VGA, Hercules, Cirrus Logic SVGA, 3dfx Voodoo Graphics and Voodoo2 support.
 - PC speaker, AdLib, Sound Blaster, Gravis UltraSound, Disney Sound Source and MPU-401 with built-in MT-32 and General MIDI synthesizers.
 - Two floppy drives, IDE hard disks and an ATAPI CD-ROM drive with disc swapping.
 - Keyboard, virtual keyboard, PS/2 and serial mice, joysticks and automatic gamepad mappings.
@@ -319,9 +319,9 @@ Each source has its own volume, from 0% to 200% in steps of 10%. Set it to 0 to 
 
 	Set the type of floppy drive B. *Auto* follows the same rules as drive A.
 
-- **Video Card (Close and Reopen)** [geardox_video_card] (**Model Default**|IBM CGA|IBM EGA|VGA|SVGA Cirrus GD5428 ISA|SVGA Cirrus GD5428 VL-Bus|SVGA Cirrus GD5446 PCI)
+- **Video Card (Close and Reopen)** [geardox_video_card] (**Model Default**|IBM CGA|IBM EGA|VGA|SVGA Cirrus GD5428 ISA|SVGA Cirrus GD5428 VL-Bus|SVGA Cirrus GD5446 PCI|Hercules Graphics Card)
 
-	*Model Default* selects a Cirrus GD5428 on ISA for a 386 or VL-Bus for a 486, and a PCI GD5446 for a Pentium. A card that needs an unavailable VL-Bus or PCI slot falls back to the ISA GD5428.
+	*Model Default* selects a Cirrus GD5428 on ISA for a 386 or VL-Bus for a 486, and a PCI GD5446 for a Pentium. A card that needs an unavailable VL-Bus or PCI slot falls back to the ISA GD5428. The *Hercules Graphics Card* is monochrome, for games that support it.
 
 - **3dfx Voodoo (Close and Reopen)** [geardox_voodoo] (**Off**|Voodoo Graphics|Voodoo2)
 
