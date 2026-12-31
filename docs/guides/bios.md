@@ -13,10 +13,12 @@ A BIOS file is a copy of the operating system used by the hardware that a Core i
 
 |   Core             |Required                          |Optional|
 |----------------|-------------------------------|-----------------------------|
-|[Beetle PSX HW](../library/beetle_psx_hw.md)|✔           |    ✕        |
+|[Beetle PSX HW](../library/beetle_psx_hw.md)|✕           |✔            |
 |[mGBA](../library/mgba.md)|✕           |✔            |
-|SwanStation|✔|✕|
+|SwanStation|✕|✔|
 |[PCSX ReArmed](../library/pcsx_rearmed.md)|✕           |✔            |
+
+Beetle PSX, Beetle PSX HW and SwanStation come with [OpenBIOS](https://pcsx-redux.consoledev.net/openbios/), the free BIOS made for the emulator [PCSX-Redux](https://github.com/pcsx-redux/pcsx-redux). They use it when there is no BIOS file.
 
 ![Basic Workflow](https://cdn.discordapp.com/attachments/615183202239381544/757354372064739428/Workflow-Diagram.png)
 
