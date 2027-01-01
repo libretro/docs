@@ -101,6 +101,7 @@ PSP                           | PPSSPP             | [BIOS information](ppsspp.m
 RPG Maker 2000/2003           | EasyRPG            | [BIOS information](easyrpg.md#rtp-files)
 RPG Maker XP/VX/VX Ace        | mkxp-z             | [BIOS information](mkxp-z.md#bios)
 Saturn                        | Beetle Saturn      | [BIOS information](beetle_saturn.md#bios)
+Saturn                        | Brimir             | [BIOS information](brimir.md#bios)
 Saturn                        | Kronos             | [BIOS information](kronos.md#bios)
 Saturn                        | Yabause            | [BIOS information](yabause.md#bios)
 Saturn                        | YabaSanshiro       | [BIOS information](yabasanshiro.md#bios)

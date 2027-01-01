@@ -320,6 +320,7 @@ To be clear: the cores listed on this page support libretro's memory monitoring 
 | Core                                                                  | Supported | Notes |
 |-----------------------------------------------------------------------|:---------:|:------|
 | [Beetle Saturn](https://github.com/libretro/beetle-saturn-libretro)   | ✔         | Preferred core. High accuracy, but low speed |
+| [Brimir](https://github.com/coredds/brimir)                           | ✔         | Uses the same memory layout as Beetle Saturn |
 | [Yabause](https://github.com/libretro/yabause/tree/master)            | ✕         | Technically supported, but use at your own risk. Higher speed |
 | [Kronos](https://github.com/libretro/yabause/tree/kronos)             | ✕         | Technically supported, but use at your own risk. High speed, supports graphic enhancements, but requires a GPU that supports at least OpenGL 4.2 |
 | [YabaSanshiro](https://github.com/libretro/yabause/tree/yabasanshiro) | ✕         |       |

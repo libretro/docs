@@ -343,6 +343,7 @@ nav:
         - 'Sega - MD/CD (BlastEm)': 'library/blastem.md'
         - 'Sega - MD/CD (ClownMDEmu)': 'library/clownmdemu.md'
         - 'Sega - Saturn (Beetle Saturn)': 'library/beetle_saturn.md'
+        - 'Sega - Saturn/ST-V (Brimir)': 'library/brimir.md'
         - 'Sega - Saturn/ST-V (Kronos)': 'library/kronos.md'
         - 'Sega - Saturn (Yabause)': 'library/yabause.md'
         - 'Sega - Saturn (YabaSanshiro)': 'library/yabasanshiro.md'
