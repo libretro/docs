@@ -67,7 +67,7 @@ Make sure that you are using the default configuration:
 
 #### 2. Acquiring and setting up `openbios.bin`
 
-- As noted on https://github.com/grumpycoders/pcsx-redux, the latest AppImage is available at https://distrib.app/pub/org/pcsx-redux/project/dev-linux-x64.
+- As noted on https://github.com/pcsx-redux/pcsx-redux, the latest AppImage is available at https://distrib.app/pub/org/pcsx-redux/project/dev-linux-x64.
 - Extract the AppImage: `./PCSX-Redux-HEAD-x86_64.AppImage --appimage-extract`
 - Copy the `openbios.bin` file from the generated `squashfs-root/usr/share/pcsx-redux/resources` directory.
 - Place `openbios.bin` in your RetroArch System/BIOS directory.
