@@ -183,6 +183,7 @@ To be clear: the cores listed on this page support libretro's memory monitoring 
 | [TGB Dual](https://github.com/libretro/tgbdual-libretro)  | ✕         |       |
 | [bsnes](https://github.com/libretro/bsnes-libretro)       | ✕         | SGB only |
 | [bsnes-hd](https://github.com/DerKoun/bsnes-hd)           | ✕         | SGB only |
+| [bsnes-jg](https://github.com/libretro/bsnes-jg)          | ✕         | SGB only |
 | [higan Accuracy](https://gitlab.com/higan/higan)          | ✕         | SGB only, [Achievement support isn't going to be added](https://forums.libretro.com/t/is-higan-105-accuracy-supposed-to-be-slow-on-a-3-ghz-ivy-bridge-i7/13405/7?u=esoptron) |
 | [nSide Balanced](https://github.com/libretro/nSide)       | ✕         | SGB only, [Achievement support isn't going to be added](https://forums.libretro.com/t/is-higan-105-accuracy-supposed-to-be-slow-on-a-3-ghz-ivy-bridge-i7/13405/7?u=esoptron) |
 
@@ -236,6 +237,7 @@ To be clear: the cores listed on this page support libretro's memory monitoring 
 | [Beetle bsnes](https://github.com/libretro/beetle-bsnes-libretro)            | ✕         |       |
 | [bsnes](https://github.com/libretro/bsnes-libretro)                          | ✕         |       |
 | [bsnes-hd](https://github.com/DerKoun/bsnes-hd)                              | ✕         |       |
+| [bsnes-jg](https://github.com/libretro/bsnes-jg)                             | ✔         | High accuracy. Not available for Game Boy content. |
 | [bsnes-mercury Accuracy](https://github.com/libretro/bsnes-mercury)          | ✕         | [SRAM is not exposed currently](https://github.com/libretro/bsnes-mercury/issues/88) |
 | [bsnes-mercury Balanced](https://github.com/libretro/bsnes-mercury)          | ✕         | [SRAM is not exposed currently](https://github.com/libretro/bsnes-mercury/issues/88) |
 | [bsnes-mercury Performance](https://github.com/libretro/bsnes-mercury)       | ✕         | [SRAM is not exposed currently](https://github.com/libretro/bsnes-mercury/issues/88) |
