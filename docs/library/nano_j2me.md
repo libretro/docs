@@ -1,6 +1,6 @@
 ---
 title: "nano_j2me – Mobile J2ME core for RetroArch"
-description: "Native C99 J2ME runtime for libretro: M3G software 3D, MIDI/MP3/AMR/WAV/ADPCM audio, MPEG-4 Part 2 and H.263 video, manual save states, cheat search and multi-touch."
+description: "Native C99 J2ME runtime for libretro: JSR-226 M2G/SVG, M3G software 3D, MIDI/MP3/AMR/WAV/ADPCM audio, MPEG-4 Part 2 and H.263 video, manual save states, cheat search and multi-touch."
 ---
 
 # Mobile - J2ME (nano_j2me)
@@ -9,7 +9,7 @@ description: "Native C99 J2ME runtime for libretro: M3G software 3D, MIDI/MP3/AM
 
 nano_j2me is a native C99 runtime for J2ME MIDlets. The libretro core embeds the
 runtime and opens the game's JAR itself; it needs no separately installed JVM
-or helper process. Its target API includes MIDP 2.0 and selected handset APIs.
+or helper process. Its target API includes MIDP 2.0, JSR-226 M2G and selected handset APIs.
 Compatibility and performance vary by title and host.
 
 The nano_j2me core is developed by nano_j2me contributors.
@@ -27,10 +27,12 @@ the source replacements and bounded implementation reviews.
 
 ## Requirements and content
 
-No BIOS, firmware, external JVM or system files are required. Load a local
-**`.jar`** file whose manifest contains a valid `MIDlet-1` entry. JAD descriptors,
-JAD download redirects and selecting another MIDlet from a suite are not
-implemented. The JAR must remain available while the content runs.
+No BIOS, firmware, external JVM or system files are required. Load a local **`.jar`** or **`.jad`** file. A JAD may name a JAR in the same
+directory using `MIDlet-Jar-URL`. Spaces can be written as `%20`. The core
+checks `MIDlet-Jar-Size` when present. JAD attributes override JAR manifest
+attributes, including `MIDlet-1` and values returned by `getAppProperty`.
+Keep both files available. Remote URLs, directories and suite selection are
+unsupported. The descriptor limit is 65,535 bytes and the JAR limit is 64 MiB.
 
 The core library must match the frontend's OS, architecture and ABI. Android
 arm64-v8a requires a 64-bit frontend; armeabi-v7a requires a 32-bit frontend.
@@ -53,10 +55,13 @@ runtime compatibility is not established by those checks. macOS is unverified.
 | Keyboard | Yes, handset keypad callback |
 | Pointer | Yes, touch/mouse canvas input; multi-touch below |
 | Multi-touch | Yes: every frontend pointer becomes an independent finger for the Nokia MultipointTouch API (up to 4 concurrent); a plain MIDP `Canvas` still keeps a single pointer owner |
+| M2G / SVG | Yes: JSR-226 `SVGImage`/`SVGAnimator` with an SVG Tiny renderer and a SMIL animation subset; see below |
 | Hardware rendering | No; software RGB565 |
 | Cheats / achievements / disc control | Arena-offset cheat codes (below); no achievements or disc control |
 | libretro save RAM / exposed memory | No SAVE_RAM; SYSTEM_RAM exposes the JVM arena as a memory map |
-| Network / Bluetooth / sensors / rumble | Not provided by this adapter |
+| Network | Optional HTTP, HTTPS and TCP clients |
+| Bluetooth | Optional Linux Classic Bluetooth serial client |
+| Sensors / rumble | Frontend-dependent |
 
 ### Known runtime limitations
 
@@ -94,7 +99,7 @@ a fresh candidate VM before replacing the live VM; incompatible or damaged
 states are refused.
 
 States are **architecture, ABI, endianness and build dependent**. Use the same
-core build and JAR bytes with matching heap/device/rotation/sound/pointer options.
+core build, JAR and descriptor with matching heap/device/rotation/sound/pointer options.
 They are not a portable archival format. Decoded heap PCM and its media
 cursor are restored without reopening a codec. Native audio handles and device
 queues are cleared, so encoded/native-only playback may stop. RecordStore
@@ -169,6 +174,89 @@ sampling).  The opt-in `nano_j2me_deterministic` option provides a
 reproducible baseline for replay and a future netplay path; see
 *Deterministic timing* below.
 
+## M2G and SVG
+
+JSR-226 support (v0.6.5 and later) lives in the built-in
+`javax.microedition.m2g` API and does not call an external SVG library. It
+covers `SVGImage`, `SVGAnimator`, `SVGEventListener`, `ScalableGraphics` and
+the DOM/SVG interfaces those types reference.
+
+- **Parser and renderer.** A self-contained SVG Tiny parser rejects malformed
+  XML, duplicate IDs and invalid `<use>` references. The 2D renderer handles
+  paths and basic shapes, text and `<tspan>`, `<use>`, `<image>`, nested
+  `<svg>`, `viewBox`/`preserveAspectRatio`, style inheritance and inline
+  styles, transforms, clipping and opacity.
+- **DOM and geometry.** Element creation, insertion, removal and
+  `getElementById` are implemented together with trait getters/setters,
+  `getBBox`, `getScreenCTM`, `getScreenBBox`, hit testing, DOM events and
+  focus handling.
+- **Animation.** A minimal SMIL timeline implements `animate`, `set`,
+  `animateColor` and `animateTransform`: `begin`, `end`, `dur`,
+  `repeatCount`, `fill`, `keyTimes`, `calcMode` (`discrete`, `spline` with
+  `keySplines`, and `paced`), and value/color/transform interpolation.
+  `SVGAnimator` advances the timeline with a `java.util.Timer` and repaints
+  its canvas.
+- **Resources.** `ExternalResourceHandler` is called for relative references,
+  and `SVGImage.createImage` accepts `resource:`, `file:`, `http(s):` and
+  `jar:` URLs (plus local files as a fallback). `data:` URIs work without a
+  handler.
+
+Limitations: this is not the complete SMIL 1.2/1.1 event model (access-key
+triggered begins and the animation element's own begin/end/repeat events are
+not implemented), and it does not implement SVG 1.2 filters, gradient or
+pattern painting, or CSS stylesheets.
+
+## Connectivity and device input
+
+These options are available in v0.6.0 and later. Open
+**Quick Menu → Core Options**, change the settings, then close and reload
+the content. Use a per-game override to allow access only for trusted games.
+
+- **System → Network access** enables HTTP, HTTPS and TCP clients on builds
+  with libcurl. A game may contact remote servers or local network services.
+  This does not restore discontinued game servers or enable RetroArch netplay.
+- **System → Bluetooth access** enables the Linux BlueZ client. Turn on
+  the system adapter and pair devices in the OS first. A game can query the
+  adapter and connected Classic Bluetooth devices, and open a direct serial
+  connection such as `btspp://001122334455:3` on channels 1–30. The core does
+  not run an active scan, publish a service, implement SDP lookup, listen for
+  incoming connections or support L2CAP. Games requiring those features cannot
+  use this path for multiplayer.
+- **Input → Device sensors** exposes the accelerometer (m/s²), gyroscope
+  (rad/s) and ambient light (lux) through JSR 256 when the frontend supplies
+  them on port 1. A missing or declined sensor is omitted.
+- **Input → Vibration** lets MIDP and Nokia vibration requests drive a
+  controller motor. Automatic mode tries the weak motor first and falls back
+  to the strong motor if the frontend declines. The core stops the motor on
+  expiry, cancellation and unload.
+
+Network, Bluetooth and sensor input default to disabled. Deterministic timing
+keeps all three off. A build without a network or Bluetooth backend omits
+that option. When a network or Bluetooth backend is active, manual save states
+and rewind are unavailable for the session because live connections cannot be
+restored. In-game RecordStore saves remain available.
+
+HTTP and HTTPS requests can reuse connections within a game session.
+Unloading content interrupts pending HTTP, TCP and Bluetooth waits and
+releases the session's connections. Calls still run on the VM worker, so
+a slow server can delay gameplay while the game waits for a reply.
+
+## Heap and state compatibility
+
+The automatic heap setting chooses 32–64 MB to limit the size of frontend
+state buffers. Select 128 MB manually for games that need it. Use the same
+heap size when restoring a state. In-game RecordStore files are independent
+of this setting.
+
+RetroArch 1.22.2 on Linux restored compressed automatic states at 128 MB
+from both JAR and JAD launches. An earlier headless check ended before the
+queued load completed. The regression test now waits for the core's restore
+message. Leave compression enabled if desired.
+
+The VM saves the arena through its last allocated block. This skips the
+unused tail after garbage collection and preserves object offsets and heap
+capacity. The frontend still reserves a fixed buffer based on the heap limit.
+
 ## Core options
 
 Most options take effect on **content reload**; the frame-rate limit is
@@ -182,11 +270,15 @@ applied immediately. Defaults are bold.
 | Screen rotation (`nano_j2me_rotation`) | **0**, 90, 180, 270 | rotate output, including reported geometry |
 | Locale (`nano_j2me_locale`) | **auto** (en-US), en-US, zh-CN, zh-TW, ja-JP, ko-KR, de-DE, fr-FR, es-ES, ru-RU | `microedition.locale` system property; auto keeps the runtime default and never uses the host locale |
 | Frame rate limit (`nano_j2me_fps`) | 15, 20, **30**, 60, 0 | presentation cap in frames per second; 0 means unlimited; applied without a reload |
-| Java heap (`nano_j2me_heap`) | **auto**, 16, 32, 64, 128 | MB; auto selects host RAM / 16, clamped to 32–128 MB in 8 MB steps; unknown RAM uses 32 MB |
+| Java heap (`nano_j2me_heap`) | **auto**, 16, 32, 64, 128 | MB; auto selects host RAM / 16, clamped to 32–64 MB in 8 MB steps; unknown RAM uses 32 MB |
 | Font (`nano_j2me_font`) | **auto**, system, builtin | external TrueType font selection, see below |
 | Deterministic timing (`nano_j2me_deterministic`) | **disabled**, enabled | fixed 60 Hz virtual clock, 60 fps cap and counter-seeded default `Random`; two runs with the same input then present identical frames for frame-driven titles. See *Deterministic timing* below |
 | Audio output (`nano_j2me_sound`) | **enabled**, disabled | PCM and tone output |
 | Touchscreen pointer (`nano_j2me_pointer`) | **enabled**, disabled | canvas pointer events |
+| Vibration (`nano_j2me_rumble`) | **auto**, half, strong, disabled | motor choice or half intensity |
+| Device sensors (`nano_j2me_sensors`) | **disabled**, enabled | request supported frontend sensors |
+| Network access (`nano_j2me_network`) | **disabled**, enabled | allow HTTP, HTTPS and TCP clients with libcurl |
+| Bluetooth access (`nano_j2me_bluetooth`) | **disabled**, enabled | allow Linux BlueZ RFCOMM clients |
 | Button A (`nano_j2me_btn_a`) | **FIRE**, any binding below | A key |
 | Button B (`nano_j2me_btn_b`) | **SOFT_RIGHT**, any binding below | B key |
 | Button X (`nano_j2me_btn_x`) | **SOFT_LEFT**, any binding below | X key |
@@ -288,9 +380,7 @@ Windows has SDK fault-path tests and Wine checks, where an actual AMR codec
 was unavailable. These are distinct from full core/device validation and do
 not establish Apple device or native Windows codec success.
 
-The core uses the JAR's first manifest MIDlet entry, runs one game at a time and
-provides no network services. Games requiring online servers, Bluetooth,
-sensors or vibration may fail. A successful boot or cross-build does not prove
+The core runs one game at a time. A successful boot or cross-build does not prove
 a title is playable to completion. Refer to project verification records for
 specific tested content and environment details; no commercial JARs are supplied
 by this page.
