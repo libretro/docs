@@ -90,6 +90,7 @@ Cartridge content only — Jaguar CD images are loaded by path and are not softp
 | Core                                                                 | Supported |
 |----------------------------------------------------------------------|:---------:|
 | [Beetle bsnes](../library/beetle_bsnes.md)                           | ✔         |
+| [bsnes-jg](../library/bsnes-jg.md)                                   | ✔         |
 | [bsnes-mercury Accuracy](../library/bsnes_mercury_accuracy.md)       | ✔         |
 | [bsnes-mercury Balanced](../library/bsnes_mercury_balanced.md)       | ✔         |
 | [bsnes-mercury Performance](../library/bsnes_mercury_performance.md) | ✔         |

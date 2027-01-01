@@ -19,6 +19,7 @@ This is a fork of bsnes v115. Many changes have been made post-fork:
 - Removal of accuracy-reducing hacks and unnecessary code
 - Significant increase in standards compliance
 - Translation to the C++ Standard Library (ISO C++11)
+- Deterministic states and improved architecture portability (no coroutines)
 
 ### Author/License
 
@@ -48,6 +49,10 @@ Content that can be loaded by the bsnes-jg core have the following file extensio
 
 Required or optional firmware files go in the frontend's system directory.
 
+The Super Game Boy, BS-X, and Sufami Turbo ROMs are required to load Game Boy, BS-X Satellaview, and Sufami Turbo content directly. See [Game Boy, BS-X Satellaview, and Sufami Turbo](#game-boy-bs-x-satellaview-and-sufami-turbo).
+
+Firmware is always required for games using the DSP3, ST011, and ST018 co-processors. For DSP1, DSP1B, DSP2, DSP4, and ST010, the core falls back to high level emulation when the firmware is missing. No firmware is needed for the CX4.
+
 | Filename          | Description                            | md5sum                           |
 |:-----------------:|:--------------------------------------:|:--------------------------------:|
 | dsp1.data.rom     | DSP1 co-processor firmware             | 3d81b45fa0c2aa8b852dfb1ece7c0971 |
@@ -60,13 +65,16 @@ Required or optional firmware files go in the frontend's system directory.
 | dsp3.program.rom  | DSP3 co-processor firmware             | d99ca4562818d49cee1f242705bba6f8 |
 | dsp4.data.rom     | DSP4 co-processor firmware             | ee4990879eb68e3cbca239c5bc20303d |
 | dsp4.program.rom  | DSP4 co-processor firmware             | a151023b948b90ffc23a5b594bb6fef2 |
-| cx4.data.rom      | CX4 co-processor firmware              | 037ac4296b6b6a5c47c440188d3c72e3 |
 | st010.data.rom    | ST010 co-processor firmware            | 254d70762b6f59f99c27c395aba7d07d |
 | st010.program.rom | ST010 co-processor firmware            | 1d70019179a59a566a0bb5d3f2845544 |
 | st011.data.rom    | ST011 co-processor firmware            | 10bd3f4aa949737ab9836512c35bcc29 |
 | st011.program.rom | ST011 co-processor firmware            | 95222ebf1c0c2990bcf25db43743f032 |
 | st018.data.rom    | ST018 co-processor firmware            | 49c898b60d0f15e90d0ba780dd12f366 |
 | st018.program.rom | ST018 co-processor firmware            | dda40ccd57390c96e49d30a041f9a9e7 |
+| SGB1.sfc          | Super Game Boy ROM                     | b15ddb15721c657d82c5bab6db982ee9 |
+| SGB2.sfc          | Super Game Boy 2 ROM                   | 8ecd73eb4edf7ed7e81aef1be80031d5 |
+| BS-X.bin          | BS-X Satellaview BIOS                  | fed4d8242cfbed61343d53d48432aced |
+| STBIOS.bin        | Sufami Turbo BIOS                      | d3a44ba7d42a74d3ac58cb9c14c6a5ca |
 
 ## Features
 
@@ -79,7 +87,7 @@ Frontend-level settings or features that the bsnes-jg core respects.
 | Saves             | ✔         |
 | States            | ✔         |
 | Rewind            | ✔         |
-| Netplay           | ✕         |
+| Netplay           | ✔         |
 | Core Options      | ✔         |
 | [Memory Monitoring (achievements)](../guides/memorymonitoring.md) | ✔         |
 | RetroArch Cheats  | ✔         |
@@ -99,6 +107,8 @@ Frontend-level settings or features that the bsnes-jg core respects.
 | Crop Overscan     | ✔         |
 | LEDs              | ✕         |
 
+Memory monitoring is turned off for Game Boy content. Use a Game Boy core for achievements in Game Boy games.
+
 ### Directories
 
 The bsnes-jg core's library name is 'bsnes-jg'
@@ -110,6 +120,7 @@ The bsnes-jg core saves/loads to/from these directories.
 | File  | Description                   |
 |:-----:|:-----------------------------:|
 | *.srm | Cartridge-based battery saves |
+| *.psr | BS-X PSRAM (Subsystem only)   |
 | *.rtc | Real Time Clock data          |
 
 **Frontend's State directory**
@@ -124,45 +135,54 @@ The bsnes-jg core saves/loads to/from these directories.
 - The bsnes-jg core's core provided sample rate is 48000Hz
 - The bsnes-jg core provides adjustable overscan and aspect ratio options.
 
-## Subsystems
+## Game Boy, BS-X Satellaview, and Sufami Turbo
 
-bsnes-jg supports Super Game Boy, BS-X Satellaview, and Sufami Turbo via the Subsystem API.
+### Direct loading
 
-For Super Game Boy, you will need a Game Boy ROM (.gb/gbc) and Super Game Boy ROM.
+Game Boy, BS-X Satellaview, and Sufami Turbo content can be loaded like any other content, as long as the matching ROM is in the frontend's system directory.
 
-For BS-X Satellaview, you will need a BS Memory dump (.bs) and BS-X BIOS ROM.
+| Content                 | Extension  | Required ROM         |
+|:-----------------------:|:----------:|:--------------------:|
+| Game Boy                | .gb / .gbc | SGB1.sfc or SGB2.sfc |
+| BS-X Satellaview        | .bs        | BS-X.bin             |
+| Sufami Turbo (One Cart) | .st        | STBIOS.bin           |
 
-For Sufami Turbo (1 or 2 Carts), you will need Sufami Turbo ROMs (.st) and the Sufami Turbo ROM.
+The Super Game Boy ROM is chosen with the 'Super Game Boy ROM' [core option](#core-options).
 
-| Subsystem | Description                   |
-|:---------:|:-----------------------------:|
-| sgb       | Super Game Boy                |
-| bsx       | BS-X Satellaview              |
-| sufami    | Sufami Turbo (One Cart)       |
-| sufami2   | Sufami Turbo (Two Carts)      |
+### Subsystems
 
+The same content can be loaded via the Subsystem API, in which case the Super Game Boy, BS-X, or Sufami Turbo ROM is selected by hand and may have any name. Loading two Sufami Turbo cartridges at once is only possible this way.
+
+Files must be loaded in the order shown: the game(s) first, then the Super Game Boy, BS-X, or Sufami Turbo ROM.
+
+| Subsystem | Description              | Files, in order                                             |
+|:---------:|:------------------------:|:-----------------------------------------------------------:|
+| sgb       | Super Game Boy           | Game Boy ROM, Super Game Boy ROM                            |
+| bsx       | BS-X Satellaview         | BS Memory dump (.bs), BS-X BIOS                             |
+| sufami    | Sufami Turbo (One Cart)  | Sufami Turbo cartridge (.st), Sufami Turbo BIOS             |
+| sufami2   | Sufami Turbo (Two Carts) | Slot A cartridge (.st), Slot B cartridge (.st), Sufami Turbo BIOS |
 
 **Command Line**
 
 ```
-retroarch -L {path to bsnes core} {path to Super GameBoy ROM} --subsystem sgb {path to GameBoy rom}
+retroarch -L {path to bsnes-jg core} --subsystem sgb {path to Game Boy ROM} {path to Super Game Boy ROM}
 ```
 
 **RetroArch GUI**
 
-Load the Game Boy ROM through 'Load SuperGame Boy' in RetroArch's Main Menu.
+Load the Game Boy ROM through 'Load Super GameBoy' in RetroArch's Main Menu.
 
 ![](../image/core/bsnes/menu1.png)
 
 ![](../image/core/bsnes/gb.png)
 
-Next, load the Super Game Boy BIOS ROM through 'Load Super GameBoy' in RetroArch's Menu Menu.
+Next, load the Super Game Boy ROM through 'Load Super GameBoy' in RetroArch's Main Menu.
 
 ![](../image/core/bsnes/menu2.png)
 
 ![](../image/core/bsnes/sgb.png)
 
-Then, start the content by selecting 'Start GameBoy' In RetroArch's Menu Menu.
+Then, start the content by selecting 'Start Super GameBoy' in RetroArch's Main Menu.
 
 ![](../image/core/bsnes/start.png)
 
@@ -178,15 +198,11 @@ MSU-1 is supported. To load an MSU-1 enhanced ROM, simply load the .sfc which re
 
 - **Prefer HLE Coprocessor Emulation (Restart)** [bsnes_jg_coproc_preferhle] (**Off**|On)
 
-    Delay sync when using Low Level Coprocessor Emulation for more speed at the cost of accuracy
+    Use High Level Coprocessor Emulation when possible for more speed at the cost of accuracy
 
 - **Hotfixes (Restart)** [bsnes_jg_hotfixes] (**Off**|On)
 
     Apply hotfixes when playing a handful of games released with major bugs (which are exhibited on real hardware). Games in question: Dirt Racer, Magical Drop, Rendering Ranger R2
-
-- **Internal Run-Ahead** [bsnes_jg_runahead] (**0**|1|2|3|4)
-
-    Simulate the system ahead of time and roll back to reduce input latency. Has very high system requirements.
 
 - **Resampler Quality (Restart)** [bsnes_jg_rsqual] (**Fast**|Medium|Best)
 
@@ -198,7 +214,7 @@ MSU-1 is supported. To load an MSU-1 enhanced ROM, simply load the .sfc which re
 
 - **Aspect Ratio** [bsnes_jg_aspect] (**Auto**|1:1|8:7|11:8|4:3)
 
-    Set the Aspect Ratio
+    Set the Aspect Ratio. Auto uses the pixel aspect ratio of the game's region: 8:7 for NTSC, or 11:8 for PAL. 1:1 is square pixels, and 4:3 is the aspect ratio of the whole picture.
 
 - **Mask Overscan (Top)** [bsnes_jg_overscan_t] (0|4|**8**|12|16|20)
 
@@ -208,11 +224,11 @@ MSU-1 is supported. To load an MSU-1 enhanced ROM, simply load the .sfc which re
 
     Mask off pixels hidden by a bezel or border on original CRTs (bottom)
 
-- **Mask Overscan (Left)** [bsnes_jg_overscan_l] (**0**|4|8|12|16|20)
+- **Mask Overscan (Left)** [bsnes_jg_overscan_l] (**0**|4|8)
 
     Mask off pixels hidden by a bezel or border on original CRTs (left)
 
-- **Mask Overscan (Right)** [bsnes_jg_overscan_r] (**0**|4|8|12|16|20)
+- **Mask Overscan (Right)** [bsnes_jg_overscan_r] (**0**|4|8)
 
     Mask off pixels hidden by a bezel or border on original CRTs (right)
 
@@ -227,6 +243,14 @@ MSU-1 is supported. To load an MSU-1 enhanced ROM, simply load the .sfc which re
 - **Colour Adjustment - Gamma** [bsnes_jg_gamma] (100%|110%|**120%**|130%|140%|150%|160%|170%|180%|190%|200%)
 
     Adjust Gamma
+
+- **NTSC Filter** [bsnes_jg_ntsc_filter] (**Off**|Composite|S-Video|RGB|Monochrome)
+
+    Simulate an NTSC video signal.
+
+- **Super Game Boy ROM (Restart)** [bsnes_jg_sgb_bios] (**SGB1.sfc**|SGB2.sfc)
+
+    Super Game Boy ROM used when loading Game Boy content directly. It must be in the system directory.
 
 - **Competition Timer** [bsnes_jg_competition_timer] (3 Minutes|4 Minutes|5 Minutes|**6 Minutes**|7 Minutes|8 Minutes|9 Minutes|10 Minutes|11 Minutes|12 Minutes|13 Minutes|14 Minutes|15 Minutes|16 Minutes|17 Minutes|18 Minutes)
 
@@ -292,6 +316,7 @@ Activating multitap support in compatible games can be configured by switching t
 | Gun Aux A                                              | SuperScope Cursor         |                     |
 | Gun Aux B                                              | SuperScope Turbo          |                     |
 | Gun Start                                              | SuperScope Pause          | Justifier Start     |
+| Gun Reload                                             | SuperScope Offscreen Shot | Justifier Offscreen Shot |
 
 ## Compatibility
 

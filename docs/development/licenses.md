@@ -84,6 +84,7 @@ See below for a summary of the licenses behind RetroArch and its cores:
 | [bnes](../library/bnes.md)                                                       | [GPLv3](https://github.com/libretro/bnes-libretro/blob/master/license)                    |                |
 | [Boytacean](../library/boytacean.md)                                             | [Apache 2.0](https://github.com/joamag/boytacean/blob/master/LICENSE)                     |                |
 | [bsnes](../library/bsnes.md)                                                     | [GPLv3](https://github.com/libretro/bsnes-libretro/blob/master/LICENSE.txt)               |                |
+| [bsnes-jg](../library/bsnes-jg.md)                                               | [GPLv3](https://github.com/libretro/bsnes-jg/blob/libretro/COPYING)                       |                |
 | [bsnes-mercury Accuracy](../library/bsnes_mercury_accuracy.md)                   | [GPLv3](https://github.com/libretro/bsnes-mercury/blob/master/LICENSE)                    |                |
 | [bsnes-mercury Balanced](../library/bsnes_mercury_balanced.md)                   | [GPLv3](https://github.com/libretro/bsnes-mercury/blob/master/LICENSE)                    |                |
 | [bsnes-mercury Performance](../library/bsnes_mercury_performance.md)             | [GPLv3](https://github.com/libretro/bsnes-mercury/blob/master/LICENSE)                    |                |
